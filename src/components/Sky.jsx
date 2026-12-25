@@ -1,20 +1,38 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Play, Pause } from "lucide-react";
 import { renderSky } from "./renderSky";
 import shader from "./cosmos.frag?raw";
 
 const titles = ["Event horizon", "Saturn", "Spiral galaxy"];
+const sceneDuration = 8000;
 
 export default function Sky({ suspended, paused, setPaused }) {
   const canvas = useRef(null);
   const prefersStill = useReducedMotion();
   const [outgoing, setOutgoing] = useState(null);
   const [scene, setScene] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const playing = visible && !suspended && !paused;
   const [unsupported, setUnsupported] = useState(false);
   const [live, setLive] = useState(false);
   const renderer = useRef(null);
   const clock = useRef(0);
+
+  useEffect(() => {
+    let onScreen = false;
+    const update = () => setVisible(onScreen && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    });
+    observer.observe(canvas.current);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   useEffect(() => {
     const el = canvas.current;
@@ -37,11 +55,11 @@ export default function Sky({ suspended, paused, setPaused }) {
   useEffect(() => {
     const el = canvas.current;
     const gpu = renderer.current;
-    if (!gpu || unsupported || suspended || paused) return;
+    if (!gpu || unsupported || !playing) return;
     // Start immediately, with gentler movement for reduced-motion visitors.
     const speed = prefersStill ? .6 : 1;
     const parallax = prefersStill ? .35 : 1;
-    let frame, previous = 0, visible = false;
+    let frame, previous = 0;
     let x = 0, y = 0, targetX = 0, targetY = 0;
     const resize = () => {
       const scale = Math.min(window.devicePixelRatio, 1.6, 1350 / el.clientWidth);
@@ -67,35 +85,32 @@ export default function Sky({ suspended, paused, setPaused }) {
       }
       frame = requestAnimationFrame(tick);
     }
-    function resume() {
-      cancelAnimationFrame(frame);
-      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      resume();
-    });
     const bounds = new ResizeObserver(resize);
-    observer.observe(el);
     bounds.observe(el);
+    resize();
+    frame = requestAnimationFrame(tick);
     window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("visibilitychange", resume);
     return () => {
-      observer.disconnect();
       bounds.disconnect();
       window.removeEventListener("pointermove", move);
-      document.removeEventListener("visibilitychange", resume);
       cancelAnimationFrame(frame);
     };
-  }, [scene, paused, suspended, unsupported, prefersStill]);
+  }, [scene, playing, unsupported, prefersStill]);
 
-  const next = step => {
+  const next = useCallback(step => {
     if (!prefersStill) setOutgoing(scene);
     delete canvas.current.dataset.ready;
     setLive(false);
     clock.current = 0;
     setScene(i => (i + step + titles.length) % titles.length);
-  };
+  }, [prefersStill, scene]);
+
+  // Manual navigation starts a full interval, including on the still-image fallback.
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(() => next(1), sceneDuration);
+    return () => clearTimeout(timer);
+  }, [playing, next]);
 
   return <>
     <div className="sky" aria-hidden="true">
@@ -107,10 +122,10 @@ export default function Sky({ suspended, paused, setPaused }) {
       <div className="sky-wipe" key={scene}/>
     </div>
     <div className="scene-nav" role="group" aria-label="Sky artwork">
-      <span className="scene-name" aria-live="polite" key={scene}><span>0{scene + 1}</span>{titles[scene]}</span>
+      <span className="scene-name" aria-live={playing ? "off" : "polite"} key={scene}><span>0{scene + 1}</span>{titles[scene]}</span>
       <button onClick={() => next(-1)} aria-label="Previous scene"><ArrowLeft /></button>
-      {!unsupported && <button aria-label={paused ? "Play animation" : "Pause animation"}
-        onClick={() => setPaused(value => !value)}>{paused ? <Play /> : <Pause />}</button>}
+      <button aria-label={paused ? "Play animation" : "Pause animation"}
+        onClick={() => setPaused(value => !value)}>{paused ? <Play /> : <Pause />}</button>
       <button onClick={() => next(1)} aria-label="Next scene"><ArrowRight /></button>
     </div>
   </>;
