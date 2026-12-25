@@ -144,14 +144,14 @@ export default function Contact() {
                 </div>
               </a>
 
-              <a href="tel:+919250923902" className="flex items-center gap-3 group">
+                  <a href="tel:+918796883903" className="flex items-center gap-3 group">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(201,168,76,0.28)] text-[#c9a84c] group-hover:border-[#c9a84c] transition-colors duration-200">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-[10px] font-mono uppercase tracking-widest text-[rgba(240,236,227,0.56)] mb-0.5">Phone</p>
                   <span className="text-xs font-sans text-[rgba(240,236,227,0.78)] group-hover:text-[#f0ece3] transition-colors">
-                    +91 9250923902
+                    +91 8796883903
                   </span>
                 </div>
               </a>

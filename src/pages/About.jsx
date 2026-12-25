@@ -3,43 +3,55 @@ import { motion } from "framer-motion";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 const skills = [
-  { cat: "Languages", items: ["Python", "C", "C++", "SQL"] },
-  { cat: "AI / ML", items: ["Machine Learning", "Generative AI", "Model Fine-Tuning", "Prompt Engineering", "Computer Vision (OpenCV, Dlib)"] },
-  { cat: "Web Development", items: ["React", "Next.js", "Node.js", "Express", "FastAPI", "TypeScript"] },
-  { cat: "Databases & ORM", items: ["MySQL", "SQLite", "TiDB", "Drizzle ORM"] },
-  { cat: "Core CS", items: ["Data Structures", "Algorithms", "OOP", "DBMS"] },
+  { cat: "Languages", items: ["Python", "C", "C++", "SQL", "JavaScript"] },
+  { cat: "AI / ML & Data", items: ["Machine Learning", "Anomaly Detection (Isolation Forest)", "RAG Systems", "LLM Integration", "Computer Vision (OpenCV, Dlib)"] },
+  { cat: "Frameworks & Web", items: ["React", "Next.js", "Node.js", "Express", "tRPC", "FastAPI", "Scikit-Learn"] },
+  { cat: "Tools & Databases", items: ["Git", "Docker", "Postman", "MySQL", "SQLite", "TiDB", "Vercel"] },
+  { cat: "Core Fundamentals", items: ["Data Structures & Algorithms", "OOP", "DBMS", "REST APIs"] },
 ];
 
 const timeline = [
   {
-    year: "Jan-Apr 2026",
-    title: "AI Developer Intern",
-    place: "KVGAI Tech Limited",
-    detail: "Fine-tuned and debugged Anthropic LLMs (Claude, Opus). Engineered prompt caching pipelines reducing latency and token costs significantly.",
+    year: "Jan 2026 - Apr 2026",
+    title: "AI Intern",
+    place: "KVGAI Tech Limited (Remote)",
+    detail: "Evaluated, debugged, and benchmarked LLM pipelines using Anthropic Claude and open-source models. Optimized prompt workflows, inference parameters, and response latency across production pipelines.",
   },
   {
-    year: "2025-2026",
-    title: "Event Head, THINK AI & Social Media Lead, HackSphere",
-    place: "Inderprastha Engineering College",
-    detail: "Managed technical events, campus seminars, and coding challenges for THINK AI while directing developer outreach and sprints for HackSphere.",
+    year: "2024 - Present",
+    title: "Event Lead",
+    place: "Think AI Society",
+    detail: "Organized technical workshops, guest speaker sessions, and hackathon prep on AI/ML for 200+ students.",
   },
   {
-    year: "2025",
-    title: "SIH 2025 Participant & Hackstreet Top 5",
-    place: "Smart India Hackathon / MIT Meerut",
-    detail: "Built Mark My Face, a real-time face recognition attendance system using OpenCV and Dlib (Team VISIONEERS), and reached Top 5 at Meerut Hackstreet Hackathon.",
+    year: "2024 - Present",
+    title: "Social Media Lead",
+    place: "Hacksphere Society",
+    detail: "Collaborated with core team members to drive technical outreach campaigns and create digital assets, boosting engagement.",
   },
   {
     year: "Sep 2025",
-    title: "1st Place · JECRC Hackathon",
-    place: "Bid2Code, Jaipur",
-    detail: "Won with Eventure, a verified college sponsorship platform built on Node.js, Express, and SQL.",
+    title: "Bid2Code Hackathon Winner (1st Place)",
+    place: "JECRC University (100+ Teams)",
+    detail: "Led a 4-member team to 1st place among 100+ national teams, building an automated detection solution under 24-hour constraints.",
   },
   {
-    year: "2023",
-    title: "B.Tech · AI & ML",
+    year: "2025",
+    title: "Top 5 Finalist · Hackstreet Hackathon & SIH 2025",
+    place: "Meerut Institute of Technology / Smart India Hackathon",
+    detail: "Ranked in the top 5 teams nationally out of 80+ participating colleges at Hackstreet for a real-time collaborative platform prototype, and built Mark My Face for SIH 2025.",
+  },
+  {
+    year: "May 2027 (Expected)",
+    title: "B.Tech · Computer Science & Engineering (AI & ML)",
     place: "Inderprastha Engineering College, Ghaziabad",
-    detail: "Specialising in predictive modelling, computer vision, and full-stack engineering. Expected May 2027.",
+    detail: "Specializing in artificial intelligence, machine learning, anomaly detection, and full-stack web engineering.",
+  },
+  {
+    year: "May 2023",
+    title: "Senior Secondary (Class XII, CBSE)",
+    place: "Greenfields Public School, New Delhi",
+    detail: "Science Stream.",
   },
 ];
 

@@ -13,7 +13,7 @@ const projects = [
     bullets: [
       "Isolation Forest anomaly engine classifies volumetric, protocol, and application-layer traffic anomalies",
       "Real-time dashboard with request rate charts, protocol distributions, and IP entropy tracking",
-      "Self-hosted auth (scrypt + JWT + optional Google/GitHub OAuth), cookie-authenticated WebSockets, and tRPC API",
+      "Self-hosted auth (scrypt + JWT + optional Google/GitHub OAuth), authenticated WebSockets, tRPC API, plus PagerDuty, Jira, and ServiceNow integration modules",
     ],
     tech: ["React 19", "Tailwind CSS", "FastAPI", "scikit-learn", "Express", "tRPC 11", "MySQL / TiDB", "Drizzle ORM"],
     github: "https://github.com/Lakshyagupta23/Sentinelflow-DDOS",
