@@ -1,0 +1,39 @@
+#main-content .twin {
+  border-radius:22px;
+  background:linear-gradient(145deg,#191917f5,#0f1013f5);box-shadow:0 24px 100px #0008;
+  border-color:#ffffff26;
+  padding:clamp(18px,3.4vw,40px);
+  height:auto;
+  max-height:100%;
+  margin:auto;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+#main-content div:has(> .twin){display:flex;min-height:0}
+.twin-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+.twin-bar span{font:600 11px/1.5 Consolas,monospace;color:#edc584;text-transform:uppercase;letter-spacing:1.35px}
+.twin-bar button{border-radius:50%;border:1px solid #ffffff30}
+.twin h1{font-size:clamp(30px,4vw,48px);margin:14px 0 22px}
+.twin-log{min-height:0;overflow-wrap:anywhere;overscroll-behavior:contain}
+.twin .bubble-ai,.twin .bubble-user{border-radius:13px;background:#252522;border:0;font:400 15px/1.65 "Segoe UI",sans-serif;color:#ede9df}
+.twin .bubble-ai{padding-right:36px}
+.twin .bubble-user{background:#403421}
+.twin-prompts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.twin-prompts button{font:400 14px/1.45 "Segoe UI",sans-serif;border-radius:20px;padding:7px 13px;color:#dedbd5;background:transparent}
+.twin-prompts button:hover{border-color:#edc584;color:#edc584}
+.twin-input{margin-top:22px;flex-shrink:0}
+.twin-input>div{border-radius:28px;background:#0e0e0d;align-items:center;padding:6px 7px 6px 18px}
+.twin-input>div:focus-within{border-color:#edc584}
+#ai-twin-input{font:400 16px/1.55 "Segoe UI",sans-serif;min-width:0}
+.twin-input button{border-radius:50%;width:40px;height:40px;background:#edc584}
+.twin-input button:disabled{opacity:.75}
+.twin-input svg{width:20px;height:20px}
+#main-content .twin:has(.bubble-user){height:100%}
+.twin:has(.bubble-user) .twin-log{flex:1;margin-top:16px}
+@media(max-width:470px){
+ .twin-prompts button{font-size:13px}
+ .twin h1{margin:12px 0 19px}
+ .twin-bar span{letter-spacing:.7px}
+ .twin .bubble-ai,.twin .bubble-user{font-size:14px}
+}
+@media(max-height:560px){.twin-prompts,.twin h1{display:none}.twin-input{margin-top:8px}}
+@media(max-height:440px){#main-content .twin{padding:10px 16px}.twin-bar button{padding:4px}}

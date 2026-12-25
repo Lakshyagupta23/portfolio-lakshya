@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="6" fill="#0e0c0a" />
-  <rect x="4" y="4" width="56" height="56" rx="4" fill="none" stroke="#c9a84c" stroke-width="2" />
-  <text x="32" y="41" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#c9a84c" letter-spacing="2">LG</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -14 74 74">
+  <rect x="-5" y="-14" width="74" height="74" rx="14" fill="#070708"/>
+  <g color="#fff3df">
+<path fill="currentColor" d="M6 3h6v34h15l5 6H6z"/>
+    <path d="M49 13a16 16 0 1 0 1.5 22V25H38" fill="none" stroke="currentColor" stroke-width="5.5" />
+    <path fill="#efc586" d="M56 0q.8 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9"/>  </g>
 </svg>

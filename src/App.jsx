@@ -11,7 +11,8 @@ import Contact from "./pages/Contact";
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.title = "Lakshya Gupta | " + ({"/":"Portfolio", "/about":"About", "/projects":"Projects", "/ai-twin":"AI Twin", "/contact":"Contact"}[pathname] || "Page not found");
   }, [pathname]);
   return null;
 }
@@ -67,10 +68,9 @@ function AppContent() {
   return (
     <ErrorBoundary resetKey={pathname}>
       <ScrollToTop />
-      <div className="min-h-screen bg-[#0e0c0a] text-[#f0ece3] antialiased selection:bg-gold/20 selection:text-gold-light relative overflow-x-hidden">
-        <div className="grain-overlay" aria-hidden="true" />
+      <div className="min-h-screen portfolio">
         <TopNav />
-        <main id="main-content" className="relative z-10 w-full">
+        <main id="main-content" key={pathname} className="page-enter">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -78,7 +78,7 @@ function AppContent() {
             <Route
               path="/ai-twin"
               element={
-                <div className="flex min-h-[100dvh] w-full items-center justify-center px-4 pt-20 pb-8 sm:px-12 md:px-24">
+                <div className="twin-page">
                   <div className="w-full max-w-3xl h-[calc(100dvh-7rem)] max-h-[760px]">
                     <AITwin />
                   </div>

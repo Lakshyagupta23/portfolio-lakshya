@@ -1,0 +1,94 @@
+.page-enter:has(> .starfield) {
+  position:relative;
+  isolation:isolate;
+  min-height:100svh;
+}
+.starfield {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  overflow:clip;
+}
+.night-sky {
+  position:sticky;
+  top:0;
+  height:100lvh;
+  background:url(/stardust.webp) center / cover;
+  mask-image:radial-gradient(ellipse 35% 43% at 24% 54%,#0002 20%,#000b 87%,#000),
+    linear-gradient(#0005 60px,#000 150px,#000 82%,#0007);
+  mask-composite:intersect;
+}
+.starfield:has(+ .about) {
+  mask-image:linear-gradient(#000 0,#000 72svh,#0006 109svh,#0005 89%,#000b);
+}
+.night-sky i {
+  position:absolute;
+  width:3px;
+  aspect-ratio:1;
+  background:#fff3d6;
+  border-radius:50%;
+  box-shadow:0 0 4px #ffce76aa;
+  animation:twinkle 5s ease-in-out infinite;
+}
+.night-sky i:nth-child(odd) { width:2px;animation-duration:7s }
+@keyframes twinkle {
+  0%,100% {opacity:.24}
+  44% {opacity:.93}
+  67% {opacity:.48}
+}
+/* Keep the dark area anchored to the copy as the sky scrolls behind it. */
+.about-hero > div:first-child, .contact-left, .history, .skillset,
+.starfield ~ .site-end {
+  position:relative;
+  isolation:isolate;
+  --fade:clamp(28px, 6vw, 100px);
+}
+.about-hero > div:first-child::before, .contact-left::before,
+.history::before, .skillset::before, .starfield ~ .site-end::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  z-index:-1;
+  inset:calc(-1 * var(--fade));
+  background:var(--ink);
+  mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent),
+    linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+  mask-composite:intersect;
+}
+.about-hero > div:first-child::before, .contact-left::before {
+  background:linear-gradient(to bottom, #07070880 var(--fade), var(--ink) calc(var(--fade) + 19vw));
+}
+.starfield + .page :is(.about-hero, .events, .contact-left) p {
+  background-color:var(--ink);
+  font-weight:400;
+  color:#d1d0cc;
+}
+.contact-page .letter {background:#101011}
+
+.cassiopeia {
+  position:absolute;
+  width:45%;
+  top:2%;
+  right:1%;
+  color:var(--gold);
+  pointer-events:none;
+  overflow:visible;
+}
+.cassiopeia polyline {
+  stroke-dasharray:1;
+  animation:trace-stars 1.9s .25s var(--ease) backwards;
+}
+@keyframes trace-stars {from {stroke-dashoffset:1}}
+.cassiopeia circle {filter:drop-shadow(0 0 5px #ffcc68)}
+.cassiopeia path {animation:twinkle 4.2s ease-in-out infinite}
+@media(max-width:767px) {
+  .night-sky {
+    background-position:59% center;
+    mask-image:linear-gradient(#0005 48px,#000d 16%,#0005 38%,#0005 59%,#000d 83%,#0009);
+  }
+  .cassiopeia {width:40%;top:0;right:3%}
+}
+@media(prefers-reduced-motion:reduce) {
+  .night-sky i {opacity:.6}
+}

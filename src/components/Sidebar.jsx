@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Sparkles, ArrowUpRight } from "lucide-react";
 
 const navItems = [
   { path: "/", label: "Home" },
@@ -89,62 +89,25 @@ export default function TopNav() {
       >
         Skip to content
       </a>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 flex h-16 items-center justify-between px-6 md:px-12 lg:px-20 transition-all duration-500 ${
-          scrolled
-            ? "border-b border-[rgba(240,236,227,0.08)] bg-[rgba(14,12,10,0.92)] backdrop-blur-xl"
-            : "bg-transparent"
-        }`}
-      >
-        <Link to="/" className="flex items-center gap-2 group" aria-label="Home">
-          <div className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[rgba(201,168,76,0.4)] text-[#c9a84c] text-xs font-bold font-display tracking-widest transition-colors duration-300 group-hover:bg-[rgba(201,168,76,0.08)] group-hover:border-[rgba(201,168,76,0.65)]">
-            LG
-          </div>
-          <span className="hidden sm:block text-[11px] font-medium font-sans tracking-[0.15em] uppercase text-[rgba(240,236,227,0.68)] group-hover:text-[#f0ece3] transition-colors duration-300">
-            Lakshya Gupta
-          </span>
-        </Link>
-
-        <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
-          {navItems.map((item) => {
-            const isActive = location.pathname === item.path;
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                aria-current={isActive ? "page" : undefined}
-                className={`nav-link-wrap text-[12px] font-medium font-sans tracking-[0.08em] uppercase transition-colors duration-200 ${
-                  isActive
-                    ? "nav-link-active text-[#c9a84c]"
-                    : "text-[rgba(240,236,227,0.66)] hover:text-[#f0ece3]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com/Lakshyagupta23"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:flex text-[rgba(240,236,227,0.6)] hover:text-[#f0ece3] transition-colors duration-200"
-            aria-label="GitHub"
-          >
-            <Github className="w-4 h-4" />
-          </a>
-          <a
-            href="https://linkedin.com/in/lakshya-gupta-822770301"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:flex text-[rgba(240,236,227,0.6)] hover:text-[#f0ece3] transition-colors duration-200"
-            aria-label="LinkedIn"
-          >
-            <Linkedin className="w-4 h-4" />
-          </a>
-
+      <header className={"mast " + (scrolled || menuOpen ? "mast-solid" : "")}>
+        <div className="frame mast-inner">
+          <Link to="/" className="brand" aria-label="Lakshya Gupta home">
+            <svg viewBox="0 0 64 46" aria-hidden="true">
+              <path fill="currentColor" d="M6 3h6v34h15l5 6H6z"/>
+              <path d="M49 13a16 16 0 1 0 1.5 22V25H38" fill="none" stroke="currentColor" strokeWidth="5.5" />
+              <path fill="currentColor" d="M56 0q.8 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9"/>
+            </svg>
+          </Link>
+          <nav className="main-links" aria-label="Main navigation">
+            {navItems.map(item => <Link to={item.path} key={item.path}
+              aria-current={location.pathname === item.path ? "page" : undefined}>
+              {item.path === "/ai-twin" && <Sparkles size={15}/>}
+              {item.label}
+              {location.pathname === item.path && <motion.span layoutId="active-nav" className="active-nav" transition={{type: "spring", damping: 26, stiffness: 310}}/>}
+            </Link>)}
+          </nav>
+          <div className="nav-tools">
+            <a href="/resumes/Lakshya_Resume.pdf" target="_blank" rel="noopener noreferrer" className="resume-link">Résumé <ArrowUpRight size={16}/></a>
           <button
             ref={menuBtnRef}
             id="mobile-menu-btn"
@@ -172,6 +135,7 @@ export default function TopNav() {
             />
           </button>
         </div>
+        </div>
       </header>
 
       <AnimatePresence>
@@ -187,7 +151,7 @@ export default function TopNav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#0e0c0a] flex flex-col justify-center px-10"
+            className="mobile-panel fixed inset-0 z-40 flex flex-col px-10"
           >
             <motion.nav
               className="flex flex-col gap-6"
@@ -213,8 +177,8 @@ export default function TopNav() {
                     <Link
                       to={item.path}
                       aria-current={isActive ? "page" : undefined}
-                      className={`text-4xl font-bold font-display tracking-tight transition-colors duration-200 ${
-                        isActive ? "text-[#c9a84c]" : "text-[rgba(240,236,227,0.72)] hover:text-[#f0ece3]"
+                      className={`font-display tracking-tight transition-colors duration-200 ${
+                        isActive ? "text-gold" : "text-[rgba(240,236,227,0.72)] hover:text-[#f0ece3]"
                       }`}
                     >
                       {item.label}
@@ -223,7 +187,7 @@ export default function TopNav() {
                 );
               })}
             </motion.nav>
-            <div className="flex gap-6 mt-16 border-t border-[rgba(240,236,227,0.1)] pt-8">
+            <div className="flex gap-6 mt-10 border-t border-[rgba(240,236,227,0.1)] pt-8">
               <a
                 href="https://github.com/Lakshyagupta23"
                 target="_blank"
