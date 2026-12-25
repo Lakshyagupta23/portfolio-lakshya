@@ -1,26 +1,28 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowUp, Copy, Check, RefreshCw, Wifi, WifiOff } from "lucide-react";
+import { ArrowUp, Copy, Check, RefreshCw } from "lucide-react";
 
 const LAKSHYA_DB = {
   responses: {
-    self: "I am Lakshya Gupta, a B.Tech CSE (AI & ML) student at Inderprastha Engineering College (expected May 2027). I specialise in anomaly detection, LLM pipelines, computer vision, and full-stack development. I interned as an AI Intern at KVGAI Tech Limited, serve as Event Lead at Think AI Society, and am Social Media Lead at Hacksphere Society.",
+    self: "I’m Lakshya Gupta, a B.Tech Computer Science & Engineering student focusing on AI and ML at Inderprastha Engineering College. I expect to graduate in May 2027. I was an AI Intern at KVGAI Tech, and I’m Event Lead at Think AI Society and Social Media Lead at Hacksphere Society.",
     intern: "At KVGAI Tech Limited (Remote, Jan 2026 - Apr 2026), I evaluated, debugged, and benchmarked LLM pipelines using Anthropic Claude and open-source models, optimizing prompt workflows, inference parameters, and response latency.",
     thinkai: "As Event Lead at Think AI Society (2024 - Present), I organize technical workshops, guest speaker sessions, and hackathon prep on AI/ML for 200+ students.",
     hacksphere: "As Social Media Lead at Hacksphere Society (2024 - Present), I collaborate with core team members to drive technical outreach campaigns and create digital assets, boosting engagement.",
-    projects: "Key projects include SentinelFlow (real-time DDoS detection & mitigation), SecureMailScope (SIH 2026 PCAP email forensics console), RogueDex (Next.js Pokemon randomizer & team builder), Mark My Face (SIH 2025 face recognition attendance), and Eventure (1st place, JECRC Bid2Code Hackathon).",
+    projects: "I use AI tools to help me build and explore ideas. My projects include **SentinelFlow**, **SecureMailScope** and **RogueDex**. I also worked on **Mark My Face** and **Eventure** with my teams. Ask about any project by name.",
     sentinelflow: "SentinelFlow (Sentinel AI) is a real-time DDoS Detection & Mitigation Platform (live at https://sentinelflow-web-server.onrender.com/). It combines Python, FastAPI, scikit-learn (Isolation Forest), React 19, Express/tRPC, and MySQL/TiDB, with ServiceNow, Jira, and PagerDuty integration modules (PagerDuty wired in the integration manager; Jira and ServiceNow as standalone client modules).",
     securemailscope: "SecureMailScope (SIH 2026, Problem Statement 26159) is a passive email cryptography and PCAP forensics console built with React, TypeScript, FastAPI, and TShark. Source: https://github.com/Lakshyagupta23/SMScope",
     roguedex: "RogueDex is a Pokemon randomizer and team builder (live at https://rogue-dex.vercel.app/). Built with Next.js, TypeScript, and Framer Motion, it features advanced filters across all 9 generations, a team builder with challenge rules, and holographic card design.",
     markface: "Mark My Face is a Python + OpenCV + Dlib real-time face recognition attendance system built for SIH 2025 with Team VISIONEERS. It matches 128D facial embeddings in SQLite in under 200ms per face.",
     eventure: "Eventure is a verified college sponsorship marketplace built on Node.js, Express, and SQL. We won 1st place at the JECRC Bid2Code Hackathon (Sep 2025) by solving false sponsorship agreements with a dual-key verification system.",
     hackathons: "I won 1st place (100+ teams) at the Bid2Code Hackathon at JECRC University, reached Top 5 Finalist (80+ colleges) at the Hackstreet Hackathon at Meerut Institute of Technology, participated in SIH 2025 (Mark My Face), and built SecureMailScope for SIH 2026 PS 26159.",
-    hire: "I combine practical AI/ML skills (LLM pipeline optimization, Isolation Forest anomaly detection, OpenCV, FastAPI) with full-stack engineering. I have shipped working products under hackathon deadlines and lead student tech communities at Think AI Society and Hacksphere Society.",
+    hire: "I’ve evaluated and debugged language model pipelines at KVGAI Tech, led a hackathon team and organized AI workshops for 200+ students. I enjoy learning new tools and collaborating on unfamiliar problems.",
+    approach: "I’m a computer science student focusing on AI and ML. I used AI tools to help develop my projects. The technologies listed describe what those projects use, and I’m still learning across different fields.",
     contact: "Email: lakshyagupta23.lg@gmail.com | Phone: +91 8796883903 | Location: Delhi, India | LinkedIn: https://linkedin.com/in/lakshya-gupta-822770301 | GitHub: https://github.com/Lakshyagupta23",
     skills: "Languages: Python, C, C++, SQL, JavaScript. Frameworks & Libraries: React, Next.js, Node.js, Express, tRPC, FastAPI, Scikit-Learn. AI/ML: Machine Learning, Anomaly Detection (Isolation Forest), RAG Systems, LLM Integration, Computer Vision (OpenCV, Dlib). Tools & Databases: Git, Docker, Postman, MySQL, SQLite, TiDB, Vercel. Core: DSA, OOP, DBMS, REST APIs.",
     education: "B.Tech in Computer Science & Engineering (AI & ML) at Inderprastha Engineering College, Ghaziabad (Expected May 2027). Senior Secondary (Class XII, CBSE, Science Stream) at Greenfields Public School, New Delhi (May 2023).",
   },
   keywords: [
+    { match: [/\bfull[ -]?stack\b/i, /\bcomputer vision developer\b/i, /\bai[ -]assisted\b/i, /\b(?:use|used|using) ai\b/i, /\bhelp (?:of|from) ai\b/i], key: "approach" },
     { match: [/\bsentinelflow\b/, /\bsentinel\b/, /\bddos\b/], key: "sentinelflow" },
     { match: [/\bsecuremailscope\b/, /\bsmscope\b/, /\bpcap\b/, /\b26159\b/], key: "securemailscope" },
     { match: [/\broguedex\b/, /\brogue dex\b/, /\bpokemon\b/, /\bpokedex\b/], key: "roguedex" },
@@ -31,13 +33,13 @@ const LAKSHYA_DB = {
     { match: [/\bhacksphere\b/, /\bhack sphere\b/], key: "hacksphere" },
     { match: [/\beducation\b/, /\bcollege\b/, /\bschool\b/, /\bb\.tech\b/, /\bdegree\b/, /\bgreenfields\b/, /\bipec\b/], key: "education" },
     { match: [/\bprojects?\b/, /\bbuilt\b/, /\bportfolio\b/], key: "projects" },
-    { match: [/\bhackathon\b/, /\bwon\b/, /\bprize\b/, /\bmeerut\b/, /\bhackstreet\b/, /\bsih\b/], key: "hackathons" },
+    { match: [/\bhackathons?\b/, /\bwon\b/, /\bprize\b/, /\bmeerut\b/, /\bhackstreet\b/, /\bsih\b/], key: "hackathons" },
     { match: [/\bhire\b/, /\bwhy should\b/, /\brecruit\b/, /\bjob\b/, /\bopportunity\b/], key: "hire" },
     { match: [/\bcontact\b/, /\bemail\b/, /\bphone\b/, /\blinkedin\b/, /\bgithub\b/, /\breach\b/], key: "contact" },
     { match: [/\bskills?\b/, /\blanguages?\b/, /\bpython\b/, /\bc\+\+\b/, /\bsql\b/, /\bml\b/, /\bmachine learning\b/], key: "skills" },
     { match: [/\byourself\b/, /\babout you\b/, /\bwho are you\b/, /\bintroduce\b/], key: "self" },
   ],
-  fallback: "I am not sure about that specific topic. Ask me about my B.Tech studies, AI internship at KVGAI Tech, projects (SentinelFlow, SecureMailScope, RogueDex, Mark My Face, Eventure), hackathon wins, or contact info!",
+  fallback: "I don’t have a saved answer for that yet. Try asking about my internship, a project by name, or how to get in touch.",
 };
 
 function renderFormattedText(text) {
@@ -150,12 +152,9 @@ async function callChatProxy(history, userMessage) {
 }
 
 const SUGGESTED = [
-  { id: "self", text: "Tell me about yourself" },
-  { id: "intern", text: "Your AI/ML internship?" },
-  { id: "sentinel", text: "What is SentinelFlow?" },
-  { id: "roguedex", text: "What is RogueDex?" },
-  { id: "hackathons", text: "Hackathon wins?" },
-  { id: "hire", text: "Why should we hire you?" },
+  { id: "projects", text: "Show me your projects" },
+  { id: "intern", text: "What did you do at KVGAI?" },
+  { id: "hackathons", text: "Which hackathon did you win?" },
 ];
 
 export default function AITwin() {
@@ -169,7 +168,7 @@ export default function AITwin() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! I am Lakshya's AI Twin. Ask me anything about his projects, internship, skills, or experience.",
+      text: "What would you like to know about my work?",
       ts: Date.now(),
     },
   ]);
@@ -234,7 +233,7 @@ export default function AITwin() {
       }
       setConnMode("offline");
       aiText = getLocalResponse(q);
-      setFallbackNotice("Live AI unavailable right now; answering from local profile data.");
+      setFallbackNotice("Live chat is unavailable. I’m using saved answers from Lakshya’s profile.");
       addMsg({ role: "assistant", text: aiText });
     }
     setLoading(false);
@@ -263,7 +262,7 @@ export default function AITwin() {
       {
         id: `reset-${msgSeqRef.current++}`,
         role: "assistant",
-        text: "Chat reset. Ask me anything about Lakshya's projects, skills, or experience!",
+        text: "What else would you like to know?",
         ts: Date.now(),
       },
     ]);
@@ -272,34 +271,9 @@ export default function AITwin() {
   };
 
   return (
-    <div className="flex flex-col w-full h-full bg-[#161412] border border-[rgba(240,236,227,0.1)] rounded-[3px] overflow-hidden">
-      {/* Header */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[rgba(240,236,227,0.08)] shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[rgba(201,168,76,0.4)] text-[#c9a84c] text-[10px] font-bold font-display">
-            AI
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-[#f0ece3] font-display">AI Twin</p>
-            <p className="text-[10px] text-[rgba(240,236,227,0.6)] font-mono">Lakshya Gupta</p>
-          </div>
-          <div
-            className={`flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-medium ${
-              connMode === "live"
-                ? "bg-emerald-900/30 border border-emerald-700/40 text-emerald-300"
-                : connMode === "offline"
-                  ? "bg-[rgba(240,236,227,0.05)] border border-[rgba(240,236,227,0.12)] text-[rgba(240,236,227,0.6)]"
-                  : "bg-[rgba(201,168,76,0.08)] border border-[rgba(201,168,76,0.22)] text-[#e8d5a3]"
-            }`}
-          >
-            {connMode === "live" ? (
-              <Wifi className="w-2.5 h-2.5" />
-            ) : connMode === "offline" ? (
-              <WifiOff className="w-2.5 h-2.5" />
-            ) : null}
-            {connMode === "live" ? "Live AI" : connMode === "offline" ? "Offline DB" : "Ready"}
-          </div>
-        </div>
+    <div className="twin flex flex-col w-full border overflow-hidden">
+      <div className="twin-bar">
+        <span>AI Twin &nbsp; / &nbsp; {connMode === "live" ? "Live AI" : connMode === "offline" ? "Saved answers" : "Ready"}</span>
         <button
           type="button"
           onClick={resetChat}
@@ -321,12 +295,13 @@ export default function AITwin() {
         </div>
       )}
 
+      {messages.length === 1 && <h1>Ask about <em>Lakshya</em></h1>}
       {/* Messages */}
       <div
         role="log"
         aria-live="polite"
         aria-label="Chat messages"
-        className="flex-1 overflow-y-auto px-4 py-5 space-y-4 no-scrollbar"
+        className="twin-log overflow-y-auto space-y-4 no-scrollbar"
       >
         {messages.map((msg) => (
           <motion.div
@@ -336,13 +311,8 @@ export default function AITwin() {
             transition={{ duration: 0.28 }}
             className={`flex gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
           >
-            {msg.role === "assistant" && (
-              <div className="flex h-6 w-6 shrink-0 mt-1 items-center justify-center border border-[rgba(201,168,76,0.3)] text-[#c9a84c] text-[8px] font-bold font-display rounded-[1px]">
-                AI
-              </div>
-            )}
 
-            <div className="relative group max-w-[80%]">
+            <div className="relative group max-w-[94%] min-w-0">
               <div
                 className={`px-4 py-3 text-xs leading-relaxed rounded-[3px] whitespace-pre-wrap font-sans ${
                   msg.role === "user"
@@ -383,7 +353,7 @@ export default function AITwin() {
 
       {/* Suggestions */}
       {messages.length <= 2 && (
-        <div className="px-4 pb-3 flex gap-2 flex-wrap">
+        <div className="twin-prompts">
           {SUGGESTED.map((s) => (
             <button
               key={s.id}
@@ -398,7 +368,7 @@ export default function AITwin() {
       )}
 
       {/* Input */}
-      <div className="border-t border-[rgba(240,236,227,0.08)] px-4 py-3 shrink-0">
+      <div className="twin-input">
         <div className="flex items-end gap-2 rounded-[2px] border border-[rgba(240,236,227,0.14)] bg-[rgba(240,236,227,0.03)] px-3 py-2">
           <textarea
             ref={textareaRef}
@@ -409,7 +379,7 @@ export default function AITwin() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask me anything..."
+            placeholder="Ask about my experience…"
             className="flex-1 resize-none bg-transparent text-xs font-sans text-[#f0ece3] placeholder:text-[rgba(240,236,227,0.5)] focus:outline-none leading-relaxed max-h-28 overflow-y-auto no-scrollbar"
           />
           <button

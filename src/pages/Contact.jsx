@@ -93,7 +93,7 @@ export default function Contact() {
     window.location.href = mailtoUrl;
     setStatus({
       type: "info",
-      message: "Attempting to open your mail app with a pre-filled draft. If nothing opened, copy lakshyagupta23.lg@gmail.com below.",
+      message: "Send the draft from your email app. If it didn’t open, you can reach me at lakshyagupta23.lg@gmail.com.",
     });
   };
 
@@ -114,7 +114,7 @@ export default function Contact() {
           <motion.div {...fadeUp(0)} className="space-y-3">
             <span className="label-tag">Get In Touch</span>
             <h1 className="text-5xl sm:text-6xl font-extrabold font-display tracking-tight text-[#f0ece3] leading-none">
-              Let's<br />Connect
+              Let’s <em>connect.</em>
             </h1>
           </motion.div>
           <motion.div
@@ -128,7 +128,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           <motion.div {...fadeUp(0.1)} className="lg:col-span-4 space-y-8">
             <p className="text-sm font-sans text-[rgba(240,236,227,0.7)] leading-relaxed">
-              Whether you have a job opportunity, a project idea, or just want to discuss AI/ML and computer vision, drop me a line. I read and reply to everything.
+              I’m open to new roles, collaborations and ideas. Tell me what you’re working on and how you’d like me to get involved.
             </p>
 
             <div className="space-y-4">
@@ -200,14 +200,14 @@ export default function Contact() {
                 <label htmlFor="subject" className="text-[10px] font-mono uppercase tracking-widest text-[rgba(240,236,227,0.6)]">
                   Subject
                 </label>
-                <input type="text" id="subject" value={form.subject} onChange={handleChange} placeholder="What is this about?" className={inputCls} />
+                <input type="text" id="subject" value={form.subject} onChange={handleChange} placeholder="Role, project or question" className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="message" className="text-[10px] font-mono uppercase tracking-widest text-[rgba(240,236,227,0.6)]">
                   Message <span className="text-[#c9a84c]">*</span>
                 </label>
-                <textarea id="message" rows="6" value={form.message} onChange={handleChange} aria-invalid={!!invalidFields.message} placeholder="Write your message here..." className={`${inputCls} resize-none leading-relaxed`} required />
+                <textarea id="message" rows="6" value={form.message} onChange={handleChange} aria-invalid={!!invalidFields.message} placeholder="What are you working on?" className={`${inputCls} resize-none leading-relaxed`} required />
               </div>
 
               <AnimatePresence mode="wait">

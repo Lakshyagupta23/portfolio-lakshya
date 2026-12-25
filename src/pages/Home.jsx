@@ -30,7 +30,7 @@ function NeuralGraph() {
           key={`${a}-${b}`}
           x1={nodes[a].cx} y1={nodes[a].cy}
           x2={nodes[b].cx} y2={nodes[b].cy}
-          stroke="rgba(201,168,76,0.18)"
+          stroke="rgba(201,168,76,0.35)"
           strokeWidth="1"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 1 }}
@@ -40,7 +40,7 @@ function NeuralGraph() {
       {nodes.map((n) => (
         <motion.circle
           key={`halo-${n.label}`}
-          cx={n.cx} cy={n.cy} r="26"
+          cx={n.cx} cy={n.cy} r="33"
           fill="url(#nodeGrad)"
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -54,25 +54,25 @@ function NeuralGraph() {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.7 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
         >
-          <circle cx={n.cx} cy={n.cy} r="18" fill="#161412" stroke="rgba(201,168,76,0.38)" strokeWidth="1" />
-          <text x={n.cx} y={n.cy + 4} textAnchor="middle" fill="#e8d5a3" fontSize="8" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+          <circle cx={n.cx} cy={n.cy} r="23" fill="#161412" stroke="rgba(201,168,76,0.38)" strokeWidth="1" />
+          <text x={n.cx} y={n.cy + 4} textAnchor="middle" fill="#e8d5a3" fontSize="12" fontFamily="JetBrains Mono, monospace" fontWeight="700">
             {n.label}
           </text>
         </motion.g>
       ))}
       <motion.circle
-        cx={240} cy={255} r="24"
+        cx={240} cy={255} r="27"
         fill="none"
         stroke="rgba(201,168,76,0.5)"
         strokeWidth="1"
-        animate={{ r: [24, 38, 24], opacity: [0.5, 0, 0.5] }}
+        animate={{ r: [27, 41, 27], opacity: [0.5, 0, 0.5] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
       />
     </svg>
   );
 }
 
-const words = ["Developer", "AI/ML Engineer", "Builder", "Problem Solver"];
+const words = ["AI & ML Student", "Hackathon Winner", "Event Lead at Think AI"];
 
 export default function Home() {
   const [wordIdx, setWordIdx] = useState(0);
@@ -160,10 +160,10 @@ export default function Home() {
               <div className="space-y-4">
                 <motion.h1
                   className="font-display font-extrabold leading-none tracking-tighter text-[#f0ece3]"
-                  style={{ fontSize: "clamp(50px, 7vw, 90px)" }}
+                  style={{ fontSize: "clamp(64px, 8vw, 116px)" }}
                   {...fadeUp(0.15)}
                 >
-                  LAKSHYA<br />GUPTA
+                  Lakshya<br /><em>Gupta.</em>
                 </motion.h1>
 
                 <motion.div {...fadeUp(0.24)} className="flex items-center gap-3 min-h-[28px]">
@@ -187,7 +187,7 @@ export default function Home() {
                 {...fadeUp(0.32)}
                 className="text-[rgba(240,236,227,0.7)] font-sans text-base leading-relaxed max-w-md"
               >
-                B.Tech AI/ML student at IPEC, Ghaziabad. Building real-world products at the intersection of machine learning, computer vision, and modern web engineering.
+                I study computer science at IPEC, Ghaziabad. I learn by turning ideas into working prototypes, using AI tools to explore new approaches along the way.
               </motion.p>
 
               <motion.div {...fadeUp(0.4)} className="flex flex-wrap gap-3">
@@ -219,7 +219,7 @@ export default function Home() {
                 </a>
                 <a href="/resumes/Lakshya_Resume.pdf" target="_blank" rel="noopener noreferrer"
                   className="label-tag hover:border-[rgba(201,168,76,0.55)] transition-colors duration-200">
-                  Resume (PDF)
+                  Résumé (PDF)
                 </a>
               </motion.div>
             </div>
@@ -262,9 +262,9 @@ export default function Home() {
           >
             {[
               { val: "5", label: "Key Projects" },
-              { val: "1st", label: "Place Hackathon · JECRC" },
-              { val: "AI/ML", label: "Intern @ KVGAI Tech" },
-              { val: "SIH", label: "2025 Participant" },
+              { val: "1st", label: "JECRC Bid2Code" },
+              { val: "AI Intern", label: "KVGAI Tech" },
+              { val: "Top 5", label: "Hackstreet · Meerut" },
             ].map((s) => (
               <div key={s.label} className="flex flex-col items-center py-4 px-10 gap-1 text-center">
                 <span className="text-xl font-bold font-display text-[#c9a84c]">{s.val}</span>
@@ -299,7 +299,7 @@ export default function Home() {
                 num: "01",
                 title: "SentinelFlow",
                 cat: "Cybersecurity · ML",
-                desc: "Real-time DDoS detection and mitigation platform. scikit-learn Isolation Forest + FastAPI + React.",
+                desc: "Explore traffic spikes and review DDoS alerts in a dashboard that highlights unusual network activity.",
                 live: "https://sentinelflow-web-server.onrender.com/",
                 gh: "https://github.com/Lakshyagupta23/Sentinelflow-DDOS",
                 tech: ["React", "FastAPI", "scikit-learn", "MySQL"],
@@ -308,7 +308,7 @@ export default function Home() {
                 num: "02",
                 title: "RogueDex",
                 cat: "Web Application",
-                desc: "Pokémon randomizer and team builder with advanced filters and holographic card design.",
+                desc: "Pick a generation, set your challenge rules and roll a team. The team builder uses live data from PokéAPI.",
                 live: "https://rogue-dex.vercel.app/",
                 gh: "https://github.com/Lakshyagupta23/RogueDex",
                 tech: ["Next.js", "TypeScript", "PokeAPI"],

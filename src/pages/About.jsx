@@ -33,7 +33,7 @@ const timeline = [
     year: "Sep 2025",
     title: "Bid2Code Hackathon Winner (1st Place)",
     place: "JECRC University (100+ Teams)",
-    detail: "Led a 4-member team to 1st place among 100+ national teams, building an automated detection solution under 24-hour constraints.",
+    detail: "Led a team of four to first place among 100+ teams in a 24-hour competition.",
   },
   {
     year: "2025",
@@ -45,7 +45,7 @@ const timeline = [
     year: "May 2027 (Expected)",
     title: "B.Tech · Computer Science & Engineering (AI & ML)",
     place: "Inderprastha Engineering College, Ghaziabad",
-    detail: "Specializing in artificial intelligence, machine learning, anomaly detection, and full-stack web engineering.",
+    detail: "My coursework focuses on computer science, artificial intelligence and machine learning.",
   },
   {
     year: "May 2023",
@@ -117,10 +117,10 @@ export default function About() {
                 Lakshya Gupta
               </h2>
               <p className="text-sm font-sans text-[rgba(240,236,227,0.55)] leading-relaxed">
-                B.Tech student specialising in AI and Machine Learning at Inderprastha Engineering College, Ghaziabad (Expected May 2027). I work at the intersection of computer vision, generative AI, and product engineering.
+                I’m studying computer science and engineering with a focus on AI and machine learning at Inderprastha Engineering College. I enjoy learning something unfamiliar by trying it out in a project, often with help from AI tools.
               </p>
               <p className="text-sm font-sans text-[rgba(240,236,227,0.55)] leading-relaxed">
-                Beyond code, I participate in Nukkad Natak street theatre with Inaayat Dramatics Society, which has sharpened my communication and leadership instincts.
+                I also perform nukkad natak with Inaayat Dramatics Society. Street theatre has taught me to read an audience and get a point across quickly.
               </p>
             </div>
 
