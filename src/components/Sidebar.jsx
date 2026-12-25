@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
@@ -17,6 +17,8 @@ export default function TopNav() {
     typeof window !== "undefined" ? window.scrollY > 30 : false
   );
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const menuBtnRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -32,19 +34,61 @@ export default function TopNav() {
   useEffect(() => {
     if (!menuOpen) return;
     const previous = document.body.style.overflow;
+    const previousFocus = document.activeElement;
     document.body.style.overflow = "hidden";
+
+    const getFocusable = () => {
+      if (!menuRef.current) return [];
+      return Array.from(
+        menuRef.current.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+    };
+
+    const focusTimer = setTimeout(() => {
+      const items = getFocusable();
+      items[0]?.focus();
+    }, 0);
+
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+      if (e.key === "Tab") {
+        const items = getFocusable();
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      clearTimeout(focusTimer);
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKeyDown);
+      if (previousFocus instanceof HTMLElement) {
+        previousFocus.focus();
+      } else {
+        menuBtnRef.current?.focus();
+      }
     };
   }, [menuOpen]);
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-3 focus:py-2 focus:bg-[#c9a84c] focus:text-[#0e0c0a] focus:text-xs focus:font-mono focus:rounded-[2px]"
+      >
+        Skip to content
+      </a>
       <header
         className={`fixed top-0 left-0 right-0 z-50 flex h-16 items-center justify-between px-6 md:px-12 lg:px-20 transition-all duration-500 ${
           scrolled
@@ -102,6 +146,7 @@ export default function TopNav() {
           </a>
 
           <button
+            ref={menuBtnRef}
             id="mobile-menu-btn"
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -132,6 +177,7 @@ export default function TopNav() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            ref={menuRef}
             id="mobile-menu"
             key="mobile-menu"
             role="dialog"

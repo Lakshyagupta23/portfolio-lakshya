@@ -27,9 +27,6 @@ Live site: [https://portfolio-lakshya-ten.vercel.app/](https://portfolio-lakshya
 ├── public/
 │   ├── favicon.svg
 │   ├── lakshya.png
-│   ├── images/
-│   │   ├── roguedex.png
-│   │   └── sentinelflow.png
 │   └── resumes/
 │       └── Lakshya_Resume.pdf
 ├── src/

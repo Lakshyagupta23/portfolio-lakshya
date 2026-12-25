@@ -7,9 +7,27 @@ const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT?.trim() ?? "";
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState({ type: null, message: "" });
+  const [invalidFields, setInvalidFields] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
 
-  const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+  const handleChange = (e) => {
+    const { id, value } = e.target;
+    setForm((prev) => ({ ...prev, [id]: value }));
+    if (invalidFields[id]) {
+      setInvalidFields((prev) => ({ ...prev, [id]: false }));
+    }
+  };
+
+  const copyDirectEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("lakshyagupta23.lg@gmail.com");
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 1800);
+    } catch {
+      // ignore restricted clipboard
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,12 +36,19 @@ export default function Contact() {
     const subject = form.subject.trim();
     const message = form.message.trim();
 
+    const nextInvalid = {
+      name: !name,
+      email: !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+      message: !message,
+    };
+    setInvalidFields(nextInvalid);
+
     if (!name || !email || !message) {
       setStatus({ type: "error", message: "Please fill in your name, email, and message." });
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (nextInvalid.email) {
       setStatus({ type: "error", message: "Please enter a valid email address." });
       return;
     }
@@ -37,6 +62,7 @@ export default function Contact() {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ name, email, subject, message }),
+          signal: AbortSignal.timeout(15_000),
         });
         if (!res.ok) throw new Error("Failed to send");
         setStatus({ type: "success", message: "Message delivered. I will reply soon." });
@@ -52,14 +78,22 @@ export default function Contact() {
       return;
     }
 
-    // Honest mailto fallback when no form backend endpoint is configured (never fake success).
+    // Honest mailto fallback when no form backend endpoint is configured.
     const mailSubject = encodeURIComponent(subject || `Portfolio inquiry from ${name}`);
     const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:lakshyagupta23.lg@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+    const mailtoUrl = `mailto:lakshyagupta23.lg@gmail.com?subject=${mailSubject}&body=${mailBody}`;
     setSubmitting(false);
+    if (mailtoUrl.length > 1800) {
+      setStatus({
+        type: "info",
+        message: "This message is too long for a mailto link. Please copy the email address below and send it directly.",
+      });
+      return;
+    }
+    window.location.href = mailtoUrl;
     setStatus({
-      type: "success",
-      message: "Email draft opened in your mail app. You can also write directly to lakshyagupta23.lg@gmail.com.",
+      type: "info",
+      message: "Attempting to open your mail app with a pre-filled draft. If nothing opened, copy lakshyagupta23.lg@gmail.com below.",
     });
   };
 
@@ -152,13 +186,13 @@ export default function Contact() {
                   <label htmlFor="name" className="text-[10px] font-mono uppercase tracking-widest text-[rgba(240,236,227,0.6)]">
                     Name <span className="text-[#c9a84c]">*</span>
                   </label>
-                  <input type="text" id="name" value={form.name} onChange={handleChange} placeholder="Your name" className={inputCls} required />
+                  <input type="text" id="name" value={form.name} onChange={handleChange} aria-invalid={!!invalidFields.name} placeholder="Your name" className={inputCls} required />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="email" className="text-[10px] font-mono uppercase tracking-widest text-[rgba(240,236,227,0.6)]">
                     Email <span className="text-[#c9a84c]">*</span>
                   </label>
-                  <input type="email" id="email" value={form.email} onChange={handleChange} placeholder="your@email.com" className={inputCls} required />
+                  <input type="email" id="email" value={form.email} onChange={handleChange} aria-invalid={!!invalidFields.email} placeholder="your@email.com" className={inputCls} required />
                 </div>
               </div>
 
@@ -173,7 +207,7 @@ export default function Contact() {
                 <label htmlFor="message" className="text-[10px] font-mono uppercase tracking-widest text-[rgba(240,236,227,0.6)]">
                   Message <span className="text-[#c9a84c]">*</span>
                 </label>
-                <textarea id="message" rows="6" value={form.message} onChange={handleChange} placeholder="Write your message here..." className={`${inputCls} resize-none leading-relaxed`} required />
+                <textarea id="message" rows="6" value={form.message} onChange={handleChange} aria-invalid={!!invalidFields.message} placeholder="Write your message here..." className={`${inputCls} resize-none leading-relaxed`} required />
               </div>
 
               <AnimatePresence mode="wait">
@@ -185,14 +219,33 @@ export default function Contact() {
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    className={`flex items-center gap-3 rounded-[2px] p-3.5 text-xs font-sans ${
+                    className={`flex items-center justify-between gap-3 rounded-[2px] p-3.5 text-xs font-sans ${
                       status.type === "success"
                         ? "border border-emerald-700/50 bg-emerald-900/25 text-emerald-300"
-                        : "border border-red-700/50 bg-red-900/25 text-red-300"
+                        : status.type === "info"
+                          ? "border border-[rgba(201,168,76,0.35)] bg-[rgba(201,168,76,0.08)] text-[#e8d5a3]"
+                          : "border border-red-700/50 bg-red-900/25 text-red-300"
                     }`}
                   >
-                    {status.type === "success" ? <CheckCircle className="w-4 h-4 shrink-0" /> : <AlertTriangle className="w-4 h-4 shrink-0" />}
-                    <span>{status.message}</span>
+                    <div className="flex items-center gap-3">
+                      {status.type === "success" ? (
+                        <CheckCircle className="w-4 h-4 shrink-0" />
+                      ) : status.type === "info" ? (
+                        <Mail className="w-4 h-4 shrink-0" />
+                      ) : (
+                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                      )}
+                      <span>{status.message}</span>
+                    </div>
+                    {status.type === "info" && (
+                      <button
+                        type="button"
+                        onClick={copyDirectEmail}
+                        className="shrink-0 px-2 py-1 text-[10px] font-mono uppercase tracking-wider border border-[rgba(201,168,76,0.4)] hover:bg-[rgba(201,168,76,0.12)] rounded-[2px] cursor-pointer"
+                      >
+                        {emailCopied ? "Copied" : "Copy Email"}
+                      </button>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>

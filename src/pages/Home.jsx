@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Github, Linkedin, Mail, ArrowRight, ExternalLink, X } from "lucide-react";
 import AITwin from "../components/AITwin";
 
@@ -77,25 +77,64 @@ const words = ["Developer", "AI/ML Engineer", "Builder", "Problem Solver"];
 export default function Home() {
   const [wordIdx, setWordIdx] = useState(0);
   const [chatOpen, setChatOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const modalRef = useRef(null);
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
     const interval = setInterval(() => {
       setWordIdx((prev) => (prev + 1) % words.length);
     }, 2800);
     return () => clearInterval(interval);
-  }, []);
+  }, [shouldReduceMotion]);
 
   useEffect(() => {
     if (!chatOpen) return;
     const prevOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
     document.body.style.overflow = "hidden";
+
+    const getFocusable = () => {
+      if (!modalRef.current) return [];
+      return Array.from(
+        modalRef.current.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+    };
+
+    const focusTimer = setTimeout(() => {
+      const textarea = modalRef.current?.querySelector("#ai-twin-input");
+      if (textarea instanceof HTMLElement) {
+        textarea.focus();
+      } else {
+        getFocusable()[0]?.focus();
+      }
+    }, 0);
+
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setChatOpen(false);
+      if (e.key === "Escape") {
+        setChatOpen(false);
+        return;
+      }
+      if (e.key === "Tab") {
+        const items = getFocusable();
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
     };
   }, [chatOpen]);
 
@@ -201,7 +240,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2, duration: 0.6 }}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-1"
             aria-hidden="true"
           >
             <div className="w-[1px] h-10 bg-[rgba(240,236,227,0.14)] relative overflow-hidden">
@@ -222,7 +261,7 @@ export default function Home() {
             className="flex flex-col sm:flex-row items-center justify-center gap-0 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(240,236,227,0.1)]"
           >
             {[
-              { val: "5+", label: "Key Projects" },
+              { val: "5", label: "Key Projects" },
               { val: "1st", label: "Place Hackathon · JECRC" },
               { val: "AI/ML", label: "Intern @ KVGAI Tech" },
               { val: "SIH", label: "2025 Participant" },
@@ -357,6 +396,7 @@ export default function Home() {
       <AnimatePresence>
         {chatOpen && (
           <motion.div
+            ref={modalRef}
             id="ai-twin-modal"
             role="dialog"
             aria-modal="true"

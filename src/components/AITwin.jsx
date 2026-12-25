@@ -4,39 +4,106 @@ import { ArrowUp, Copy, Check, RefreshCw, Wifi, WifiOff } from "lucide-react";
 
 const LAKSHYA_DB = {
   responses: {
-    self: "I am Lakshya Gupta, a B.Tech AI/ML student at Inderprastha Engineering College (expected May 2027). I specialise in computer vision, LLM pipeline optimisation, and full-stack development. I have interned as an AI Developer at KVGAI Tech and lead events at THINK AI and HackSphere.",
+    self: "I am Lakshya Gupta, a B.Tech AI/ML student at Inderprastha Engineering College (expected May 2027). I specialise in computer vision, LLM pipeline optimisation, and full-stack development. I have interned as an AI Developer at KVGAI Tech, serve as Event Head at THINK AI, and lead social media at HackSphere.",
     intern: "At KVGAI Tech Limited (Jan-Apr 2026) I fine-tuned and debugged Anthropic LLMs (Claude/Opus), engineered prompt caching strategies, and optimised inference pipelines to reduce token latency and operational costs.",
     thinkai: "As Event Head at THINK AI, I manage technical events, campus seminars, and coding challenges for our AI student community at IPEC.",
     hacksphere: "As Social Media Lead for HackSphere, I direct developer branding, design outreach campaigns, and coordinate peer developer sprints and tech bootcamps.",
+    projects: "Key projects include SentinelFlow (real-time DDoS detection & mitigation), SecureMailScope (SIH 2026 PCAP email forensics console), RogueDex (Next.js Pokemon randomizer & team builder), Mark My Face (SIH 2025 face recognition attendance), and Eventure (1st place, JECRC Bid2Code Hackathon).",
     sentinelflow: "SentinelFlow is a real-time DDoS Detection & Mitigation Platform (live at https://sentinelflow-web-server.onrender.com/). It uses scikit-learn Isolation Forest on a FastAPI service to detect anomalies, with a React 19 dashboard for live traffic telemetry, alert rule builders, and automated mitigation playbooks.",
-    securemailscope: "SecureMailScope (SIH 26159) is a passive email cryptography and PCAP forensics console built with React, TypeScript, FastAPI, and TShark.",
-    roguedex: "RogueDex is a Pokémon randomizer and team builder (live at https://rogue-dex.vercel.app/). Built with Next.js, TypeScript, and Framer Motion, it features advanced filters across all 9 generations, a team builder with challenge rules, and holographic card design.",
-    markface: "Mark My Face is a Python + OpenCV + Dlib real-time face recognition attendance system I built for SIH 2025 with Team VISIONEERS. It matches 128D facial embeddings in SQLite in under 200ms per frame.",
+    securemailscope: "SecureMailScope (SIH 2026, Problem Statement 26159) is a passive email cryptography and PCAP forensics console built with React, TypeScript, FastAPI, and TShark. Source: https://github.com/Lakshyagupta23/SMScope",
+    roguedex: "RogueDex is a Pokemon randomizer and team builder (live at https://rogue-dex.vercel.app/). Built with Next.js, TypeScript, and Framer Motion, it features advanced filters across all 9 generations, a team builder with challenge rules, and holographic card design.",
+    markface: "Mark My Face is a Python + OpenCV + Dlib real-time face recognition attendance system built for SIH 2025 with Team VISIONEERS. It matches 128D facial embeddings in SQLite in under 200ms per face.",
     eventure: "Eventure is a verified college sponsorship marketplace built on Node.js, Express, and SQL. We won 1st place at the JECRC Bid2Code Hackathon (Sep 2025) by solving false sponsorship agreements with a dual-key verification system.",
-    hackathons: "I won 1st place at the JECRC Bid2Code Hackathon (Eventure), participated in SIH 2025 (Mark My Face / SecureMailScope), and reached Top 5 at the Meerut Hackstreet Hackathon.",
+    hackathons: "I won 1st place at the JECRC Bid2Code Hackathon (Eventure, Sep 2025), participated in SIH 2025 (Mark My Face), worked on SIH 2026 Problem Statement 26159 (SecureMailScope), and reached Top 5 at the Meerut Hackstreet Hackathon.",
     hire: "I combine practical AI/ML skills (LLM fine-tuning, OpenCV, FastAPI) with full-stack development. I have a track record of shipping working products under tight hackathon deadlines and strong communication from leading student tech communities.",
-    contact: "Email: lakshyagupta23.lg@gmail.com | Phone: +91 9250923902 | Location: Delhi, India | LinkedIn: linkedin.com/in/lakshya-gupta-822770301 | GitHub: github.com/Lakshyagupta23",
-    skills: "Languages: Python, C, C++, SQL. AI/ML: Machine Learning, Generative AI, Model Fine-Tuning, Prompt Engineering, Computer Vision (OpenCV, Dlib). Web: React, Next.js, Node.js, Express, FastAPI, TypeScript. Databases: MySQL, SQLite, TiDB.",
+    contact: "Email: lakshyagupta23.lg@gmail.com | Phone: +91 9250923902 | Location: Delhi, India | LinkedIn: https://linkedin.com/in/lakshya-gupta-822770301 | GitHub: https://github.com/Lakshyagupta23",
+    skills: "Languages: Python, C, C++, SQL. AI/ML: Machine Learning, Generative AI, Model Fine-Tuning, Prompt Engineering, Computer Vision (OpenCV, Dlib). Web: React, Next.js, Node.js, Express, FastAPI, TypeScript. Databases: MySQL, SQLite, TiDB, Drizzle ORM.",
     education: "B.Tech in AI and ML at Inderprastha Engineering College, Ghaziabad (Expected May 2027). Class XII (Science) at Greenfields Public School, New Delhi (2023).",
   },
   keywords: [
-    { match: [/\byourself\b/, /\babout you\b/, /\bwho are you\b/, /\bintroduce\b/], key: "self" },
-    { match: [/\bintern\b/, /\bkvgai\b/, /\banthropic\b/, /\bclaude\b/], key: "intern" },
-    { match: [/\bthink ai\b/, /\bthinkai\b/, /\bipec\b/], key: "thinkai" },
-    { match: [/\bhacksphere\b/, /\bhack sphere\b/], key: "hacksphere" },
     { match: [/\bsentinelflow\b/, /\bsentinel\b/, /\bddos\b/], key: "sentinelflow" },
-    { match: [/\bsecuremailscope\b/, /\bsmscope\b/, /\bpcap\b/], key: "securemailscope" },
+    { match: [/\bsecuremailscope\b/, /\bsmscope\b/, /\bpcap\b/, /\b26159\b/], key: "securemailscope" },
     { match: [/\broguedex\b/, /\brogue dex\b/, /\bpokemon\b/, /\bpokedex\b/], key: "roguedex" },
     { match: [/\bmark my face\b/, /\bface recognition\b/, /\battendance\b/], key: "markface" },
-    { match: [/\bhackathon\b/, /\bwon\b/, /\bprize\b/, /\bmeerut\b/, /\bhackstreet\b/], key: "hackathons" },
     { match: [/\beventure\b/, /\bsponsorship\b/, /\bbid2code\b/, /\bjecrc\b/], key: "eventure" },
+    { match: [/\bintern\b/, /\binternship\b/, /\bkvgai\b/, /\banthropic\b/, /\bclaude\b/], key: "intern" },
+    { match: [/\bthink ai\b/, /\bthinkai\b/], key: "thinkai" },
+    { match: [/\bhacksphere\b/, /\bhack sphere\b/], key: "hacksphere" },
+    { match: [/\beducation\b/, /\bcollege\b/, /\bschool\b/, /\bb\.tech\b/, /\bdegree\b/, /\bgreenfields\b/, /\bipec\b/], key: "education" },
+    { match: [/\bprojects?\b/, /\bbuilt\b/, /\bportfolio\b/], key: "projects" },
+    { match: [/\bhackathon\b/, /\bwon\b/, /\bprize\b/, /\bmeerut\b/, /\bhackstreet\b/, /\bsih\b/], key: "hackathons" },
     { match: [/\bhire\b/, /\bwhy should\b/, /\brecruit\b/, /\bjob\b/, /\bopportunity\b/], key: "hire" },
-    { match: [/\bcontact\b/, /\bemail\b/, /\bphone\b/, /\blinkedin\b/, /\bgithub\b/, /\breach\b/, /\bdelhi\b/], key: "contact" },
-    { match: [/\bskills?\b/, /\blanguages?\b/, /\bpython\b/, /\bc\+\+\b/, /\bsql\b/, /\bml\b/, /\bmachine learning\b/, /\btech\b/], key: "skills" },
-    { match: [/\beducation\b/, /\bcollege\b/, /\bschool\b/, /\bb\.tech\b/, /\bdegree\b/, /\bgreenfields\b/], key: "education" },
+    { match: [/\bcontact\b/, /\bemail\b/, /\bphone\b/, /\blinkedin\b/, /\bgithub\b/, /\breach\b/], key: "contact" },
+    { match: [/\bskills?\b/, /\blanguages?\b/, /\bpython\b/, /\bc\+\+\b/, /\bsql\b/, /\bml\b/, /\bmachine learning\b/], key: "skills" },
+    { match: [/\byourself\b/, /\babout you\b/, /\bwho are you\b/, /\bintroduce\b/], key: "self" },
   ],
   fallback: "I am not sure about that specific topic. Ask me about my B.Tech studies, AI internship at KVGAI Tech, projects (SentinelFlow, SecureMailScope, RogueDex, Mark My Face, Eventure), hackathon wins, or contact info!",
 };
+
+function renderFormattedText(text) {
+  const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"')]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+  const parts = String(text ?? "").split(tokenRegex);
+  return parts.map((part, i) => {
+    if (!part) return null;
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-[#f0ece3]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code key={i} className="font-mono text-[11px] bg-[rgba(240,236,227,0.08)] px-1 py-0.5 rounded-[2px] text-[#e8d5a3]">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    const mdLink = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (mdLink) {
+      return (
+        <a
+          key={i}
+          href={mdLink[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#e8d5a3] underline underline-offset-2 hover:text-[#f0ece3]"
+        >
+          {mdLink[1]}
+        </a>
+      );
+    }
+    if (/^https?:\/\//.test(part)) {
+      const clean = part.replace(/[.,;!?]+$/, "");
+      const trail = part.slice(clean.length);
+      return (
+        <React.Fragment key={i}>
+          <a
+            href={clean}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#e8d5a3] underline underline-offset-2 hover:text-[#f0ece3] break-all"
+          >
+            {clean}
+          </a>
+          {trail}
+        </React.Fragment>
+      );
+    }
+    if (/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(part)) {
+      return (
+        <a
+          key={i}
+          href={`mailto:${part}`}
+          className="text-[#e8d5a3] underline underline-offset-2 hover:text-[#f0ece3]"
+        >
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
 
 function getLocalResponse(input) {
   const q = input.toLowerCase().trim();
@@ -59,10 +126,26 @@ async function callChatProxy(history, userMessage) {
     }),
   });
   if (!res.ok) {
-    throw new Error(`Chat proxy returned ${res.status}`);
+    let detail = `Chat proxy returned ${res.status}`;
+    let offline = res.status >= 500;
+    try {
+      const errBody = await res.json();
+      if (errBody?.error) detail = errBody.error;
+      if (typeof errBody?.offline === "boolean") offline = errBody.offline;
+    } catch {
+      // ignore non-JSON error body
+    }
+    const err = new Error(detail);
+    err.status = res.status;
+    err.offline = offline;
+    throw err;
   }
   const data = await res.json();
-  if (!data?.reply) throw new Error("Empty response");
+  if (!data?.reply) {
+    const err = new Error("Empty response");
+    err.offline = true;
+    throw err;
+  }
   return data.reply;
 }
 
@@ -79,6 +162,8 @@ export default function AITwin() {
   const msgSeqRef = useRef(1);
   const copyTimerRef = useRef(null);
   const bottomRef = useRef(null);
+  const textareaRef = useRef(null);
+  const didMountRef = useRef(false);
 
   const [messages, setMessages] = useState([
     {
@@ -91,13 +176,25 @@ export default function AITwin() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(null);
-  const [isLive, setIsLive] = useState(false);
+  const [connMode, setConnMode] = useState("idle");
   const [fallbackNotice, setFallbackNotice] = useState("");
   const [liveHistory, setLiveHistory] = useState([]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    bottomRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   }, [messages, loading]);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 112)}px`;
+  }, [input]);
 
   useEffect(() => {
     return () => {
@@ -120,23 +217,26 @@ export default function AITwin() {
     setLoading(true);
 
     let aiText;
-    let usedLive = false;
-
     try {
       aiText = await callChatProxy(liveHistory, q);
-      usedLive = true;
+      setConnMode("live");
       setLiveHistory((prev) => [
         ...prev.slice(-10),
         { role: "user", text: q },
         { role: "assistant", text: aiText },
       ]);
-    } catch {
+      addMsg({ role: "assistant", text: aiText });
+    } catch (err) {
+      if (err?.status === 400 || err?.status === 429) {
+        setFallbackNotice(err.message);
+        setLoading(false);
+        return;
+      }
+      setConnMode("offline");
       aiText = getLocalResponse(q);
       setFallbackNotice("Live AI unavailable right now; answering from local profile data.");
+      addMsg({ role: "assistant", text: aiText });
     }
-
-    setIsLive(usedLive);
-    addMsg({ role: "assistant", text: aiText });
     setLoading(false);
   };
 
@@ -185,13 +285,19 @@ export default function AITwin() {
           </div>
           <div
             className={`flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-medium ${
-              isLive
+              connMode === "live"
                 ? "bg-emerald-900/30 border border-emerald-700/40 text-emerald-300"
-                : "bg-[rgba(240,236,227,0.05)] border border-[rgba(240,236,227,0.12)] text-[rgba(240,236,227,0.6)]"
+                : connMode === "offline"
+                  ? "bg-[rgba(240,236,227,0.05)] border border-[rgba(240,236,227,0.12)] text-[rgba(240,236,227,0.6)]"
+                  : "bg-[rgba(201,168,76,0.08)] border border-[rgba(201,168,76,0.22)] text-[#e8d5a3]"
             }`}
           >
-            {isLive ? <Wifi className="w-2.5 h-2.5" /> : <WifiOff className="w-2.5 h-2.5" />}
-            {isLive ? "Live AI" : "Offline DB"}
+            {connMode === "live" ? (
+              <Wifi className="w-2.5 h-2.5" />
+            ) : connMode === "offline" ? (
+              <WifiOff className="w-2.5 h-2.5" />
+            ) : null}
+            {connMode === "live" ? "Live AI" : connMode === "offline" ? "Offline DB" : "Ready"}
           </div>
         </div>
         <button
@@ -236,15 +342,15 @@ export default function AITwin() {
               </div>
             )}
 
-            <div className={`relative group max-w-[80%] ${msg.role === "user" ? "bubble-user" : "bubble-ai"}`}>
+            <div className="relative group max-w-[80%]">
               <div
                 className={`px-4 py-3 text-xs leading-relaxed rounded-[3px] whitespace-pre-wrap font-sans ${
                   msg.role === "user"
-                    ? "bg-[rgba(201,168,76,0.1)] border border-[rgba(201,168,76,0.28)] text-[#f0ece3]"
-                    : "bg-[rgba(240,236,227,0.04)] border border-[rgba(240,236,227,0.1)] text-[rgba(240,236,227,0.85)] pr-9"
+                    ? "bubble-user bg-[rgba(201,168,76,0.1)] border border-[rgba(201,168,76,0.28)] text-[#f0ece3]"
+                    : "bubble-ai bg-[rgba(240,236,227,0.04)] border border-[rgba(240,236,227,0.1)] text-[rgba(240,236,227,0.85)] pr-9 sm:pr-4 sm:group-hover:pr-9"
                 }`}
               >
-                {msg.text}
+                {msg.role === "assistant" ? renderFormattedText(msg.text) : msg.text}
               </div>
               {msg.role === "assistant" && (
                 <button
@@ -295,9 +401,11 @@ export default function AITwin() {
       <div className="border-t border-[rgba(240,236,227,0.08)] px-4 py-3 shrink-0">
         <div className="flex items-end gap-2 rounded-[2px] border border-[rgba(240,236,227,0.14)] bg-[rgba(240,236,227,0.03)] px-3 py-2">
           <textarea
+            ref={textareaRef}
             id="ai-twin-input"
             aria-label="Ask AI Twin a question"
             rows="1"
+            maxLength={1500}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}

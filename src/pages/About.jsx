@@ -12,28 +12,28 @@ const skills = [
 
 const timeline = [
   {
-    year: "2026",
+    year: "Jan-Apr 2026",
     title: "AI Developer Intern",
     place: "KVGAI Tech Limited",
     detail: "Fine-tuned and debugged Anthropic LLMs (Claude, Opus). Engineered prompt caching pipelines reducing latency and token costs significantly.",
   },
   {
-    year: "2025",
-    title: "Event Head, THINK AI",
+    year: "2025-2026",
+    title: "Event Head, THINK AI & Social Media Lead, HackSphere",
     place: "Inderprastha Engineering College",
-    detail: "Managed technical events, campus seminars, and coding challenges for the AI student community.",
+    detail: "Managed technical events, campus seminars, and coding challenges for THINK AI while directing developer outreach and sprints for HackSphere.",
   },
   {
     year: "2025",
-    title: "SIH 2025 Participant",
-    place: "Smart India Hackathon",
-    detail: "Built Mark My Face — a real-time face recognition attendance system using OpenCV and Dlib (Team VISIONEERS).",
+    title: "SIH 2025 Participant & Hackstreet Top 5",
+    place: "Smart India Hackathon / MIT Meerut",
+    detail: "Built Mark My Face, a real-time face recognition attendance system using OpenCV and Dlib (Team VISIONEERS), and reached Top 5 at Meerut Hackstreet Hackathon.",
   },
   {
     year: "Sep 2025",
     title: "1st Place · JECRC Hackathon",
     place: "Bid2Code, Jaipur",
-    detail: "Won with Eventure — a verified college sponsorship platform built on Node.js, Express, and SQL.",
+    detail: "Won with Eventure, a verified college sponsorship platform built on Node.js, Express, and SQL.",
   },
   {
     year: "2023",
@@ -46,8 +46,14 @@ const timeline = [
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
+  viewport: { once: true, amount: "some" },
   transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
+});
+
+const heroFade = (delay = 0) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] },
 });
 
 export default function About() {
@@ -58,12 +64,9 @@ export default function About() {
         {/* Page header */}
         <div className="relative mb-16">
           <span className="page-num" aria-hidden="true">01</span>
-          <motion.div {...fadeUp(0)} className="space-y-3">
+          <motion.div {...heroFade(0)} className="space-y-3">
             <span className="label-tag">About Me</span>
-            <h1
-              className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[#f0ece3] leading-none"
-              style={{ fontFamily: '"Sora", sans-serif' }}
-            >
+            <h1 className="text-5xl sm:text-6xl font-extrabold font-display tracking-tight text-[#f0ece3] leading-none">
               The Person<br />Behind the Code
             </h1>
           </motion.div>
@@ -86,7 +89,7 @@ export default function About() {
                 <img
                   src="/lakshya.png"
                   alt="Lakshya Gupta"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   className="w-full h-full object-cover object-top"
                 />
@@ -98,14 +101,14 @@ export default function About() {
 
             {/* Bio */}
             <div className="space-y-3">
-              <h2 className="text-lg font-semibold text-[#f0ece3]" style={{ fontFamily: '"Sora", sans-serif' }}>
+              <h2 className="text-lg font-semibold font-display text-[#f0ece3]">
                 Lakshya Gupta
               </h2>
-              <p className="text-sm text-[rgba(240,236,227,0.55)] leading-relaxed" style={{ fontFamily: '"Outfit", sans-serif' }}>
+              <p className="text-sm font-sans text-[rgba(240,236,227,0.55)] leading-relaxed">
                 B.Tech student specialising in AI and Machine Learning at Inderprastha Engineering College, Ghaziabad (Expected May 2027). I work at the intersection of computer vision, generative AI, and product engineering.
               </p>
-              <p className="text-sm text-[rgba(240,236,227,0.55)] leading-relaxed" style={{ fontFamily: '"Outfit", sans-serif' }}>
-                Beyond code, I participate in Nukkad Natak street theatre with Inaayat Dramatics Society — which has sharpened my communication and leadership instincts.
+              <p className="text-sm font-sans text-[rgba(240,236,227,0.55)] leading-relaxed">
+                Beyond code, I participate in Nukkad Natak street theatre with Inaayat Dramatics Society, which has sharpened my communication and leadership instincts.
               </p>
             </div>
 
@@ -182,10 +185,7 @@ export default function About() {
 
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span
-                          className="text-[10px] font-mono text-[#c9a84c]"
-                          style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                        >
+                        <span className="text-[10px] font-mono text-[#c9a84c]">
                           {item.year}
                         </span>
                         <span className="text-[rgba(240,236,227,0.15)] text-xs">·</span>

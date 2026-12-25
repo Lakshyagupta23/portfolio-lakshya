@@ -9,23 +9,41 @@ const projects = [
     title: "SentinelFlow",
     subtitle: "Real-Time DDoS Detection & Mitigation Platform",
     category: "Cybersecurity & Machine Learning",
-    description: "A production-grade security platform for monitoring, identifying, and mitigating distributed denial-of-service threats in real time. Combines a FastAPI-powered ML service running scikit-learn's Isolation Forest algorithm with a high-performance React dashboard for live traffic telemetry, custom alert rules, and automated incident playbooks.",
+    description: "A full-stack security platform for monitoring, identifying, and mitigating distributed denial-of-service threats. Combines a FastAPI ML service running scikit-learn's Isolation Forest algorithm with a React dashboard for traffic telemetry, custom alert rules, and automated incident playbooks.",
     bullets: [
-      "Isolation Forest anomaly engine classifies volumetric, protocol, and application-layer attacks in real time",
-      "High-performance live traffic telemetry with request rate charts, protocol distributions, and IP entropy",
-      "Automated mitigation playbooks: block IPs, throttle traffic, enforce rate limits via a tRPC API",
+      "Isolation Forest anomaly engine classifies volumetric, protocol, and application-layer traffic anomalies",
+      "Real-time dashboard with request rate charts, protocol distributions, and IP entropy tracking",
+      "Self-hosted auth (scrypt + JWT + optional Google/GitHub OAuth), cookie-authenticated WebSockets, and tRPC API",
     ],
     tech: ["React 19", "Tailwind CSS", "FastAPI", "scikit-learn", "Express", "tRPC 11", "MySQL / TiDB", "Drizzle ORM"],
     github: "https://github.com/Lakshyagupta23/Sentinelflow-DDOS",
+    githubLabel: "View Repository",
     live: "https://sentinelflow-web-server.onrender.com/",
   },
   {
     num: "02",
+    id: "securemailscope",
+    title: "SecureMailScope",
+    subtitle: "Passive Email Cryptography & PCAP Forensics Console",
+    category: "Cybersecurity · SIH 2026 (PS 26159)",
+    description: "A full-stack forensic analysis console built for Smart India Hackathon 2026 (Problem Statement 26159) to inspect SMTP, IMAP, and POP3 captures and TLS handshakes with explicit error honesty and fail-closed API authentication.",
+    bullets: [
+      "PyShark/TShark stream reconstruction with X.509 certificate, cipher suite, PFS, and STARTTLS auditing",
+      "Downloadable forensic exports in JSON, HTML, PDF, Suricata IDS rules, and STIX bundle formats",
+      "Fail-closed Bearer token auth, SQLite WAL persistence, and opt-in SHA-256-pinned Isolation Forest ML",
+    ],
+    tech: ["React 19", "TypeScript", "FastAPI", "PyShark", "SQLite", "Tailwind CSS"],
+    github: "https://github.com/Lakshyagupta23/SMScope",
+    githubLabel: "View Repository",
+    live: null,
+  },
+  {
+    num: "03",
     id: "roguedex",
     title: "RogueDex",
     subtitle: "Pokémon Randomizer & Team Builder",
     category: "Web Application",
-    description: "A modern, type-safe web application for Pokémon enthusiasts featuring a production-level randomizer engine, competitive team builder, and comprehensive Pokédex. Built with Next.js and TypeScript for maximum performance with data sourced live from PokeAPI, wrapped in a polished holographic design system.",
+    description: "A type-safe web application for Pokémon enthusiasts featuring a randomizer engine, competitive team builder, and comprehensive Pokédex. Built with Next.js and TypeScript with data sourced live from PokeAPI, wrapped in a holographic design system.",
     bullets: [
       "Advanced filter panel across Generations 1-9, all types, legendary/mythical/paradox statuses",
       "Team builder randomizer with rule constraints for Nuzlocke-style challenges",
@@ -33,26 +51,28 @@ const projects = [
     ],
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PokeAPI", "Framer Motion"],
     github: "https://github.com/Lakshyagupta23/RogueDex",
+    githubLabel: "View Repository",
     live: "https://rogue-dex.vercel.app/",
   },
   {
-    num: "03",
+    num: "04",
     id: "markface",
     title: "Mark My Face",
-    subtitle: "Real-Time Face Recognition Attendance System",
-    category: "Computer Vision · AI",
-    description: "A Python-based face recognition attendance system engineered for SIH 2025. Uses Dlib's 68-point landmark predictor and a deep-metric ResNet model to log attendance in under 200ms per frame, with full-session reporting stored in SQLite.",
+    subtitle: "Face Recognition Attendance System",
+    category: "Computer Vision · SIH 2025",
+    description: "A Python-based face recognition attendance system engineered for SIH 2025. Uses Dlib's 68-point landmark predictor and a deep-metric ResNet model to log attendance in under 200ms per face, with full-session reporting stored in SQLite.",
     bullets: [
       "Dlib 68-point landmark predictor selected over MediaPipe for superior classroom lighting tolerance",
       "128-dimensional facial embeddings matched against registered employee/student database in SQLite",
-      "Sub-200ms attendance verification per face at 30 FPS camera feed",
+      "Sub-200ms attendance verification per face with automated session logging",
     ],
     tech: ["Python", "OpenCV", "Dlib", "SQLite", "NumPy"],
     github: "https://github.com/Lakshyagupta23",
+    githubLabel: "GitHub Profile",
     live: null,
   },
   {
-    num: "04",
+    num: "05",
     id: "eventure",
     title: "Eventure",
     subtitle: "Verified College Events Sponsorship Platform",
@@ -65,6 +85,7 @@ const projects = [
     ],
     tech: ["Node.js", "Express", "SQL", "HTML/CSS", "JavaScript"],
     github: "https://github.com/Lakshyagupta23",
+    githubLabel: "GitHub Profile",
     live: null,
   },
 ];
@@ -72,8 +93,14 @@ const projects = [
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
+  viewport: { once: true, amount: "some" },
   transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
+});
+
+const heroFade = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] },
 });
 
 export default function Projects() {
@@ -84,12 +111,9 @@ export default function Projects() {
         {/* Page header */}
         <div className="relative mb-16">
           <span className="page-num" aria-hidden="true">02</span>
-          <motion.div {...fadeUp(0)} className="space-y-3">
+          <motion.div {...heroFade(0)} className="space-y-3">
             <span className="label-tag">Selected Work</span>
-            <h1
-              className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[#f0ece3] leading-none"
-              style={{ fontFamily: '"Sora", sans-serif' }}
-            >
+            <h1 className="text-5xl sm:text-6xl font-extrabold font-display tracking-tight text-[#f0ece3] leading-none">
               Projects &<br />Engineering
             </h1>
           </motion.div>
@@ -111,8 +135,8 @@ export default function Projects() {
             >
               {/* Large project number watermark */}
               <span
-                className="absolute top-6 right-8 font-bold text-[rgba(201,168,76,0.05)] pointer-events-none select-none"
-                style={{ fontFamily: '"Sora", sans-serif', fontSize: "clamp(60px, 8vw, 110px)", lineHeight: 1 }}
+                className="absolute top-6 right-8 font-bold font-display text-[rgba(201,168,76,0.05)] pointer-events-none select-none"
+                style={{ fontSize: "clamp(60px, 8vw, 110px)", lineHeight: 1 }}
                 aria-hidden="true"
               >
                 {proj.num}
@@ -122,17 +146,11 @@ export default function Projects() {
                 {/* Header */}
                 <div className="space-y-1">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span
-                      className="text-[10px] text-[rgba(201,168,76,0.7)] font-mono uppercase tracking-widest"
-                      style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                    >
+                    <span className="text-[10px] text-[rgba(201,168,76,0.7)] font-mono uppercase tracking-widest">
                       {proj.category}
                     </span>
                   </div>
-                  <h2
-                    className="text-3xl font-bold text-[#f0ece3]"
-                    style={{ fontFamily: '"Sora", sans-serif' }}
-                  >
+                  <h2 className="text-3xl font-bold font-display text-[#f0ece3]">
                     {proj.title}
                   </h2>
                   <p
@@ -187,7 +205,7 @@ export default function Projects() {
                         className="btn-gold text-xs"
                         style={{ justifyContent: "center" }}
                       >
-                        <Github className="w-4 h-4" /> View Repository
+                        <Github className="w-4 h-4" /> {proj.githubLabel}
                       </a>
                       {proj.live && (
                         <a

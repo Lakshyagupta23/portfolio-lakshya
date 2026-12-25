@@ -11,10 +11,11 @@ Profile:
 - Leadership: Event Head at THINK AI community; Social Media Lead at HackSphere
 - Projects:
   1. SentinelFlow - Real-time DDoS detection & mitigation. scikit-learn Isolation Forest + FastAPI + React. Live at https://sentinelflow-web-server.onrender.com/
-  2. SecureMailScope - Passive email cryptography & PCAP forensics console (SIH 26159)
+  2. SecureMailScope - Passive email cryptography & PCAP forensics console (SIH 2026 Problem Statement 26159). GitHub: https://github.com/Lakshyagupta23/SMScope
   3. RogueDex - Pokemon randomizer & team builder. Next.js + TypeScript. Live at https://rogue-dex.vercel.app/
   4. Mark My Face - OpenCV + Dlib real-time face recognition attendance (SIH 2025)
-  5. Eventure - Verified sponsorship broker, won 1st at JECRC Bid2Code Hackathon
+  5. Eventure - Verified sponsorship broker, won 1st at JECRC Bid2Code Hackathon (Sep 2025)
+- This portfolio itself: built with React 19, Vite 7, Tailwind CSS 4, and a Vercel serverless proxy (api/chat.js) calling Gemini with an automatic offline keyword fallback.
 - Skills: Python, C, C++, SQL, ML, GenAI, Computer Vision (OpenCV, Dlib), React, Next.js, FastAPI, Node.js, SQLite, MySQL
 - Contact: lakshyagupta23.lg@gmail.com | +91 9250923902 | Delhi, India
 - Hobbies: Nukkad Natak street plays in Inaayat Dramatics Society`;
@@ -103,23 +104,35 @@ export default async function handler(req, res) {
           temperature: 0.7,
           topP: 0.95,
           maxOutputTokens: 1024,
+          thinkingConfig: { thinkingBudget: 0 },
         },
       }),
       signal: AbortSignal.timeout(15_000),
     });
 
     if (!upstream.ok) {
+      console.error("AI proxy upstream error:", upstream.status);
       return res.status(502).json({ error: "AI provider error", offline: true });
     }
 
     const data = await upstream.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    const parts = data?.candidates?.[0]?.content?.parts;
+    const reply = Array.isArray(parts)
+      ? parts
+          .filter((p) => !p?.thought && typeof p?.text === "string")
+          .map((p) => p.text)
+          .join("")
+          .trim()
+      : "";
     if (!reply) {
       return res.status(502).json({ error: "Empty AI response", offline: true });
     }
 
     return res.status(200).json({ reply });
-  } catch {
-    return res.status(504).json({ error: "AI provider timed out", offline: true });
+  } catch (err) {
+    const isTimeout = err?.name === "TimeoutError" || err?.name === "AbortError";
+    return res
+      .status(isTimeout ? 504 : 502)
+      .json({ error: isTimeout ? "AI provider timed out" : "AI provider unreachable", offline: true });
   }
 }
