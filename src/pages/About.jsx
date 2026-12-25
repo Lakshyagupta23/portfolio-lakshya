@@ -4,9 +4,9 @@ import { Github, Linkedin, Mail } from "lucide-react";
 
 const skills = [
   { cat: "Languages", items: ["Python", "C", "C++", "SQL"] },
-  { cat: "AI / ML", items: ["Machine Learning", "Generative AI", "Model Fine-Tuning", "Prompt Engineering", "Data Analysis"] },
-  { cat: "Web Development", items: ["React", "Next.js", "Express", "FastAPI", "TypeScript"] },
-  { cat: "Databases & ORM", items: ["MySQL", "TiDB", "Drizzle ORM"] },
+  { cat: "AI / ML", items: ["Machine Learning", "Generative AI", "Model Fine-Tuning", "Prompt Engineering", "Computer Vision (OpenCV, Dlib)"] },
+  { cat: "Web Development", items: ["React", "Next.js", "Node.js", "Express", "FastAPI", "TypeScript"] },
+  { cat: "Databases & ORM", items: ["MySQL", "SQLite", "TiDB", "Drizzle ORM"] },
   { cat: "Core CS", items: ["Data Structures", "Algorithms", "OOP", "DBMS"] },
 ];
 
@@ -82,11 +82,13 @@ export default function About() {
           <motion.div {...fadeUp(0.1)} className="lg:col-span-4 space-y-8">
             {/* Photo */}
             <div className="relative w-full max-w-xs">
-              <div className="aspect-[3/4] rounded-[3px] overflow-hidden border border-[rgba(201,168,76,0.12)]">
+              <div className="aspect-[3/4] rounded-[3px] overflow-hidden border border-[rgba(201,168,76,0.16)]">
                 <img
                   src="/lakshya.png"
                   alt="Lakshya Gupta"
-                  className="w-full h-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
               {/* Gold accent corner */}
@@ -110,18 +112,15 @@ export default function About() {
             {/* Socials */}
             <div className="flex items-center gap-4">
               <a href="https://github.com/Lakshyagupta23" target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs text-[rgba(240,236,227,0.4)] hover:text-[rgba(240,236,227,0.9)] transition-colors"
-                style={{ fontFamily: '"Outfit", sans-serif' }}>
+                className="flex items-center gap-2 text-xs text-[rgba(240,236,227,0.62)] hover:text-[#f0ece3] transition-colors font-sans">
                 <Github className="w-4 h-4" /> GitHub
               </a>
               <a href="https://linkedin.com/in/lakshya-gupta-822770301" target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs text-[rgba(240,236,227,0.4)] hover:text-[rgba(240,236,227,0.9)] transition-colors"
-                style={{ fontFamily: '"Outfit", sans-serif' }}>
+                className="flex items-center gap-2 text-xs text-[rgba(240,236,227,0.62)] hover:text-[#f0ece3] transition-colors font-sans">
                 <Linkedin className="w-4 h-4" /> LinkedIn
               </a>
               <a href="mailto:lakshyagupta23.lg@gmail.com"
-                className="flex items-center gap-2 text-xs text-[rgba(240,236,227,0.4)] hover:text-[rgba(240,236,227,0.9)] transition-colors"
-                style={{ fontFamily: '"Outfit", sans-serif' }}>
+                className="flex items-center gap-2 text-xs text-[rgba(240,236,227,0.62)] hover:text-[#f0ece3] transition-colors font-sans">
                 <Mail className="w-4 h-4" /> Email
               </a>
             </div>
@@ -142,8 +141,7 @@ export default function About() {
                   <div key={s.cat} className="grid grid-cols-12 gap-4 items-start">
                     <div className="col-span-12 sm:col-span-3">
                       <span
-                        className="text-[10px] uppercase tracking-widest text-[rgba(240,236,227,0.35)]"
-                        style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                        className="text-[10px] font-mono uppercase tracking-widest text-[rgba(240,236,227,0.58)]"
                       >
                         {s.cat}
                       </span>
@@ -170,7 +168,7 @@ export default function About() {
               <div className="space-y-8">
                 {timeline.map((item, i) => (
                   <motion.div
-                    key={i}
+                    key={`${item.year}-${item.title}`}
                     className="timeline-item relative pl-10"
                     initial={{ opacity: 0, x: -16 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -192,21 +190,18 @@ export default function About() {
                         </span>
                         <span className="text-[rgba(240,236,227,0.15)] text-xs">·</span>
                         <span
-                          className="text-[10px] text-[rgba(240,236,227,0.35)] uppercase tracking-wider"
-                          style={{ fontFamily: '"Outfit", sans-serif' }}
+                          className="text-[10px] font-sans text-[rgba(240,236,227,0.58)] uppercase tracking-wider"
                         >
                           {item.place}
                         </span>
                       </div>
                       <h4
-                        className="text-sm font-semibold text-[rgba(240,236,227,0.9)]"
-                        style={{ fontFamily: '"Sora", sans-serif' }}
+                        className="text-sm font-semibold font-display text-[#f0ece3]"
                       >
                         {item.title}
                       </h4>
                       <p
-                        className="text-xs text-[rgba(240,236,227,0.45)] leading-relaxed"
-                        style={{ fontFamily: '"Outfit", sans-serif' }}
+                        className="text-xs font-sans text-[rgba(240,236,227,0.68)] leading-relaxed"
                       >
                         {item.detail}
                       </p>

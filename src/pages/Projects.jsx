@@ -136,8 +136,7 @@ export default function Projects() {
                     {proj.title}
                   </h2>
                   <p
-                    className="text-sm text-[rgba(240,236,227,0.45)] font-medium"
-                    style={{ fontFamily: '"Outfit", sans-serif' }}
+                    className="text-sm font-sans text-[rgba(240,236,227,0.66)] font-medium"
                   >
                     {proj.subtitle}
                   </p>
@@ -150,16 +149,15 @@ export default function Projects() {
                   {/* Description */}
                   <div className="md:col-span-7 space-y-5">
                     <p
-                      className="text-sm text-[rgba(240,236,227,0.55)] leading-relaxed"
-                      style={{ fontFamily: '"Outfit", sans-serif' }}
+                      className="text-sm font-sans text-[rgba(240,236,227,0.72)] leading-relaxed"
                     >
                       {proj.description}
                     </p>
 
                     <ul className="space-y-2">
-                      {proj.bullets.map((b, bi) => (
-                        <li key={bi} className="flex items-start gap-3 text-xs text-[rgba(240,236,227,0.4)]" style={{ fontFamily: '"Outfit", sans-serif' }}>
-                          <span className="mt-1.5 w-1 h-1 rounded-full bg-[rgba(201,168,76,0.5)] shrink-0" />
+                      {proj.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-3 text-xs font-sans text-[rgba(240,236,227,0.64)]">
+                          <span className="mt-1.5 w-1 h-1 rounded-full bg-[rgba(201,168,76,0.7)] shrink-0" />
                           {b}
                         </li>
                       ))}
@@ -170,8 +168,7 @@ export default function Projects() {
                   <div className="md:col-span-5 space-y-6">
                     <div>
                       <p
-                        className="text-[10px] uppercase tracking-widest text-[rgba(240,236,227,0.25)] mb-2"
-                        style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                        className="text-[10px] font-mono uppercase tracking-widest text-[rgba(240,236,227,0.58)] mb-2"
                       >
                         Stack
                       </p>
@@ -197,8 +194,7 @@ export default function Projects() {
                           href={proj.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 text-xs text-[rgba(240,236,227,0.4)] hover:text-[rgba(240,236,227,0.8)] transition-colors py-2"
-                          style={{ fontFamily: '"Outfit", sans-serif' }}
+                          className="flex items-center justify-center gap-2 text-xs font-sans text-[rgba(240,236,227,0.68)] hover:text-[#f0ece3] transition-colors py-2"
                         >
                           <ExternalLink className="w-3.5 h-3.5" /> View Live Site
                         </a>
@@ -209,7 +205,7 @@ export default function Projects() {
               </div>
 
               {/* Bottom gold border on hover */}
-              <div className="absolute bottom-0 left-0 h-[1.5px] w-0 bg-[rgba(201,168,76,0.4)] group-hover:w-full transition-all duration-600" />
+              <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[rgba(201,168,76,0.5)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
             </motion.div>
           ))}
         </div>
