@@ -12,18 +12,17 @@ const words = ["AI & ML Student", "Hackathon Winner", "Event Lead at Think AI"];
 
 export default function Home() {
   const [wordIdx, setWordIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const modalRef = useRef(null);
 
   useEffect(() => {
-    if (shouldReduceMotion || paused || chatOpen) return;
+    if (shouldReduceMotion || chatOpen) return;
     const interval = setInterval(() => {
       setWordIdx((prev) => (prev + 1) % words.length);
     }, 4000);
     return () => clearInterval(interval);
-  }, [shouldReduceMotion, paused, chatOpen]);
+  }, [shouldReduceMotion, chatOpen]);
 
   useEffect(() => {
     if (!chatOpen) return;
@@ -79,7 +78,7 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="frame hero-shell">
-          <Sky suspended={chatOpen} paused={paused} setPaused={setPaused}/>
+          <Sky suspended={chatOpen}/>
           <div className="hero-text">
             <span className="availability"><i/> Open to opportunities</span>
             <h1 aria-label="Lakshya Gupta"><span>Lakshya</span><em>Gupta.</em></h1>

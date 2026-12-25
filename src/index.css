@@ -41,7 +41,7 @@ em {font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacin
 /* Navigation */
 .mast {position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 .mast-solid {background:#080809df;backdrop-filter:blur(20px);border-color:#ffffff12}
-.mast-inner,.nav-tools,.main-links,.main-links a,.resume-link,.hero-base,.socials,.local-time,.availability,.hero-actions,.scene-nav,.scene-name,.role-line,.profile-actions,.work-title,.work-title a,.work-actions,.work-actions a,.end-meta,.milestones>div,.filters,.pills,.contact-left a,.eyebrow {display:flex;align-items:center}
+.mast-inner,.nav-tools,.main-links,.main-links a,.resume-link,.hero-base,.socials,.local-time,.availability,.hero-actions,.role-line,.profile-actions,.work-title,.work-title a,.work-actions,.work-actions a,.end-meta,.milestones>div,.filters,.pills,.contact-left a,.eyebrow {display:flex;align-items:center}
 .mast-inner {justify-content:space-between;height:90px;transition:height .35s}
 .mast-solid .mast-inner {height:72px}
 .brand {width:48px;color:var(--paper)}
@@ -62,13 +62,9 @@ em {font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacin
 .hero-shell {position:relative;min-height:max(720px,100svh);display:flex;align-items:center;padding:122px 0 118px}
 .sky {position:absolute;pointer-events:none;left:77%;top:49.5%;transform:translate(-50%,-50%);height:clamp(560px,min(116svh,78vw),1280px);aspect-ratio:1.44;z-index:-2;
   mask-image:linear-gradient(90deg,transparent,#000 42%,#000 90%,transparent),linear-gradient(0deg,transparent,#000 14%,#000 89%,transparent);mask-composite:intersect}
-.sky-still,.sky canvas,.sky-wipe {position:absolute;inset:0;width:100%;height:100%}
-.sky-still {background-position:center;background-size:cover}
+.sky-still,.sky canvas {position:absolute;inset:0;width:100%;height:100%}
+.sky-still {background-position:center;background-size:cover;transition:opacity 1.5s ease-in-out}
 .sky canvas {transition:opacity .7s}
-.sky-out {opacity:0;animation:depart .72s var(--ease)}
-@keyframes depart {from {opacity:1}to {opacity:0;transform:scale(1.2);filter:blur(5px)}}
-.sky-wipe {opacity:0;background:radial-gradient(ellipse,#ffdead55,transparent 65%);animation:flash .9s both}
-@keyframes flash {from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.4)}}
 .hero-shell::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ink),#070708ac 29%,transparent 53%)}
 .hero-text {width:min(51%,680px)}
 .hero-text>* {animation:lift .8s var(--ease) backwards}
@@ -88,26 +84,21 @@ em {font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacin
 .gold-action:hover,.btn-gold-solid:hover {box-shadow:0 6px 38px #ffbd6438;transform:translateY(-3px)}
 .twin-trigger {border:1px solid #ffffff3d;background:#0a0a0b77;font-weight:400}
 .hero-actions svg {width:18px}
-.hero-base,.explore,.scene-nav {position:absolute;bottom:4.5%;height:42px;animation:lift .8s .46s var(--ease) backwards}
+.hero-base,.explore {position:absolute;bottom:4.5%;height:42px;animation:lift .8s .46s var(--ease) backwards}
 .hero-base {gap:22px;left:0}
 .socials {gap:18px;color:#cbc9c5}
 .socials a {padding:9px 0}
 .socials a:hover {transform:translateY(-3px);color:var(--gold)}
 .socials svg {width:19px;height:19px;stroke-width:1.65}
-.local-time,.scene-name {gap:9px;font:400 12px var(--font-mono);color:#b9b8b6}
+.local-time {gap:9px;font:400 12px var(--font-mono);color:#b9b8b6}
 .hero-base .local-time {padding-left:22px;border-left:1px solid #fff3}
 .local-time span {opacity:.45}
 .explore {left:calc(50% - 17px);width:34px;display:grid;place-items:center;color:#aaa}
 .explore svg {width:20px;animation:drift 1.75s infinite}
 .explore:hover {color:var(--gold)}
-.scene-nav {right:0;gap:8px}
-.scene-name {margin-right:14px;color:#e2dfdb;animation:lift .45s var(--ease)}
-.scene-name span {color:var(--gold);display:flex;align-items:center;gap:10px}
-.scene-name span::after {content:"";width:28px;height:1px;background:#ffffff65}
-.scene-nav button,.card-arrow {width:42px;height:42px;border:1px solid #ffffff3d;display:grid;place-items:center;border-radius:50%;background:#13131466;color:#e6e4df}
-.scene-nav svg,.card-arrow svg {width:18px;height:18px;stroke-width:1.6}
-.scene-nav .lucide-pause,.scene-nav .lucide-play {width:14px;fill:currentColor}
-.scene-nav button:hover,.work-link:hover .card-arrow,.expanded .card-arrow {color:var(--ink);background:var(--paper)}
+.card-arrow {width:42px;height:42px;border:1px solid #ffffff3d;display:grid;place-items:center;border-radius:50%;background:#13131466;color:#e6e4df}
+.card-arrow svg {width:18px;height:18px;stroke-width:1.6}
+.work-link:hover .card-arrow,.expanded .card-arrow {color:var(--ink);background:var(--paper)}
 
 @media(min-width:768px) and (max-width:1080px) {
   .frame {width:90%}
@@ -119,8 +110,6 @@ em {font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacin
   .sky {left:79%}
   .hero-base {gap:12px}
   .hero-base .local-time {padding-left:12px;font-size:11px}
-  .scene-name {margin-right:5px;font-size:11px}
-  .scene-name span::after {width:16px}
   .about-hero,.contact-page {gap:4%}
   .about-hero h1 {font-size:6vw}
   .letter form>div:first-child {grid-template-columns:1fr}
@@ -134,7 +123,7 @@ em {font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacin
   .brand {width:38px}
   .main-links {display:none}
   .resume-link {padding:8px 15px;font-size:13px;gap:6px}
-  .hero-shell {--space:clamp(284px,min(86vw,36svh),435px);display:block;min-height:100svh;padding:94px 0 calc(var(--space) + 52px)}
+  .hero-shell {--space:clamp(284px,min(86vw,36svh),435px);display:block;min-height:100svh;padding:94px 0 calc(var(--space) + 14px)}
   .hero-text {width:100%;max-width:510px;margin:auto}
   .availability,.eyebrow,.date {font-size:10px}
   .hero-text h1 {font-size:clamp(67px,18.75vw,104px);margin:20px 0 22px -.055em}
@@ -143,10 +132,7 @@ em {font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacin
   .gold-action,.twin-trigger {height:46px;gap:7px;font-size:14px;padding:0 16px}
   .hero-actions svg {width:16px}
   .hero-shell::before,.hero-base,.explore {display:none}
-  .sky {height:calc(var(--space)*1.4);left:50%;top:auto;bottom:calc(51px - var(--space)*.20);transform:translateX(-50%);mask-image:linear-gradient(0deg,transparent,#000 23%,#000 76%,transparent)}
-  .scene-nav {bottom:15px;left:0;justify-content:center}
-  .scene-nav button {width:42px;height:42px}
-  .scene-name {font-size:11px;margin-right:8px}
+  .sky {height:calc(var(--space)*1.4);left:50%;top:auto;bottom:calc(14px - var(--space)*.20);transform:translateX(-50%);mask-image:linear-gradient(0deg,transparent,#000 23%,#000 76%,transparent)}
   .milestones {grid-template-columns:1fr;padding:14px 0;margin-top:24px}
   .milestones>div {padding:15px 0;justify-content:flex-start;font-size:14px}
   .milestones>div+div {border:0;border-top:var(--line)}
@@ -179,8 +165,6 @@ em {font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacin
 @media(max-width:360px) {
   .hero-text .hero-actions {gap:8px}
   .gold-action,.twin-trigger {padding:0 12px;gap:6px;font-size:13px}
-  .scene-name span::after {width:12px}
-  .scene-name {margin-right:0}
   .milestones>div {gap:10px}
   .milestones b {min-width:92px}
   .filters button {padding:8px 11px;font-size:13px}

@@ -38,12 +38,14 @@ export function renderSky(canvas, source) {
   const uniform = name => gl.getUniformLocation(program, name);
   const resolution = uniform("resolution"), time = uniform("time");
   const scene = uniform("scene"), pointer = uniform("pointer");
+  const blend = uniform("blend");
   return {
-    draw(index, seconds, x, y) {
+    draw(index, seconds, x, y, progress = 1) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(resolution, canvas.width, canvas.height);
       gl.uniform1f(time, seconds);
       gl.uniform1i(scene, index);
+      gl.uniform1f(blend, progress);
       gl.uniform2f(pointer, x, y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },

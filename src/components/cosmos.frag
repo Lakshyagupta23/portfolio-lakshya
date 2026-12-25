@@ -3,6 +3,7 @@ uniform vec2 resolution;
 uniform vec2 pointer;
 uniform float time;
 uniform int scene;
+uniform float blend;
 uniform sampler2D noiseMap;
 
 const float PI = 3.14159265;
@@ -137,6 +138,11 @@ vec3 galaxy(vec2 p, vec3 sky){
   return glow+sky+clusters+fine;
 }
 
+vec3 artwork(int index, vec2 p, vec3 sky){
+  vec3 color=index==0?singularity(p,sky):index==1?saturn(p,sky):galaxy(p,sky);
+  return 1.-exp(-max(color,vec3(0.)));
+}
+
 void main(){
   vec2 uv=gl_FragCoord.xy/resolution;
   vec2 p=(uv-.5)*vec2(resolution.x/resolution.y,1.)*5.18;
@@ -144,6 +150,10 @@ void main(){
   float dust=clouds(p*1.64+time*.009);
   float particles=stars(uv+pointer*.003,89.)+stars(uv+pointer*.008,37.);
   vec3 sky=vec3(1.,.88,.74)*particles+vec3(1.,.69,.42)*max(0.,dust-.34)*.058;
-  vec3 color=scene==0?singularity(p,sky):scene==1?saturn(p,sky):galaxy(p,sky);
-  gl_FragColor=vec4(1.-exp(-max(color,vec3(0.))),1.);
+  vec3 color=artwork(scene,p,sky);
+  if(blend<1.){
+    vec3 previous=artwork(scene==0?2:scene-1,p,sky);
+    color=mix(previous,color,smoothstep(0.,1.,blend));
+  }
+  gl_FragColor=vec4(color,1.);
 }

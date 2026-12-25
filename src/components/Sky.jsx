@@ -1,19 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Play, Pause } from "lucide-react";
 import { renderSky } from "./renderSky";
 import shader from "./cosmos.frag?raw";
 
-const titles = ["Event horizon", "Saturn", "Spiral galaxy"];
+const sceneCount = 3;
 const sceneDuration = 8000;
+const fadeDuration = 1500;
 
-export default function Sky({ suspended, paused, setPaused }) {
+export default function Sky({ suspended }) {
   const canvas = useRef(null);
   const prefersStill = useReducedMotion();
-  const [outgoing, setOutgoing] = useState(null);
   const [scene, setScene] = useState(0);
+  const sceneRef = useRef(0);
   const [visible, setVisible] = useState(false);
-  const playing = visible && !suspended && !paused;
+  const playing = visible && !suspended;
   const [unsupported, setUnsupported] = useState(false);
   const [live, setLive] = useState(false);
   const renderer = useRef(null);
@@ -60,6 +60,7 @@ export default function Sky({ suspended, paused, setPaused }) {
     const speed = prefersStill ? .6 : 1;
     const parallax = prefersStill ? .35 : 1;
     let frame, previous = 0;
+    let index = sceneRef.current, fadeStart = -fadeDuration;
     let x = 0, y = 0, targetX = 0, targetY = 0;
     const resize = () => {
       const scale = Math.min(window.devicePixelRatio, 1.6, 1350 / el.clientWidth);
@@ -77,7 +78,12 @@ export default function Sky({ suspended, paused, setPaused }) {
         previous = t;
         x += (targetX - x) * .08;
         y += (targetY - y) * .08;
-        gpu.draw(scene, clock.current, x * parallax, y * parallax);
+        if (index !== sceneRef.current) {
+          index = sceneRef.current;
+          fadeStart = t;
+        }
+        const blend = Math.min(1, (t - fadeStart) / fadeDuration);
+        gpu.draw(index, clock.current, x * parallax, y * parallax, blend);
         if (!el.dataset.ready) {
           el.dataset.ready = "true";
           setLive(true);
@@ -95,38 +101,27 @@ export default function Sky({ suspended, paused, setPaused }) {
       window.removeEventListener("pointermove", move);
       cancelAnimationFrame(frame);
     };
-  }, [scene, playing, unsupported, prefersStill]);
+  }, [playing, unsupported, prefersStill]);
 
-  const next = useCallback(step => {
-    if (!prefersStill) setOutgoing(scene);
-    delete canvas.current.dataset.ready;
-    setLive(false);
-    clock.current = 0;
-    setScene(i => (i + step + titles.length) % titles.length);
-  }, [prefersStill, scene]);
-
-  // Manual navigation starts a full interval, including on the still-image fallback.
+  // Keep the live renderer and its still-image fallback on the same cycle.
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => next(1), sceneDuration);
-    return () => clearTimeout(timer);
-  }, [playing, next]);
+    const timer = setInterval(() => {
+      sceneRef.current = (sceneRef.current + 1) % sceneCount;
+      setScene(sceneRef.current);
+    }, sceneDuration);
+    return () => clearInterval(timer);
+  }, [playing]);
 
-  return <>
+  return (
     <div className="sky" aria-hidden="true">
-      <div className="sky-still" style={{ backgroundImage: 'url(/sky-' + scene + '.webp)' }} />
+      {Array.from({ length: sceneCount }, (_, i) => (
+        <div key={i} className="sky-still" style={{
+          backgroundImage: 'url(/sky-' + i + '.webp)',
+          opacity: scene === i ? 1 : 0
+        }}/>
+      ))}
       <canvas ref={canvas} style={{ opacity: live ? 1 : 0 }} />
-      {outgoing !== null && <div key={"old"+outgoing} className="sky-still sky-out"
-        style={{ backgroundImage: "url(/sky-" + outgoing + ".webp)" }}
-        onAnimationEnd={() => setOutgoing(null)} />}
-      <div className="sky-wipe" key={scene}/>
     </div>
-    <div className="scene-nav" role="group" aria-label="Sky artwork">
-      <span className="scene-name" aria-live={playing ? "off" : "polite"} key={scene}><span>0{scene + 1}</span>{titles[scene]}</span>
-      <button onClick={() => next(-1)} aria-label="Previous scene"><ArrowLeft /></button>
-      <button aria-label={paused ? "Play animation" : "Pause animation"}
-        onClick={() => setPaused(value => !value)}>{paused ? <Play /> : <Pause />}</button>
-      <button onClick={() => next(1)} aria-label="Next scene"><ArrowRight /></button>
-    </div>
-  </>;
+  );
 }
